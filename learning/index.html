@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>แหล่งเรียนรู้ — โรงเรียนโสตศึกษาจังหวัดกาญจนบุรี</title>
+    <meta name="description" content="แหล่งเรียนรู้ภายในโรงเรียนโสตศึกษาจังหวัดกาญจนบุรี" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Sarabun", sans-serif;
+      }
+    </style>
+  </head>
+
+  <body class="bg-slate-50 text-slate-900">
+    <header class="bg-purple-800 text-white shadow">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 p-4">
+        <a href="/" class="flex items-center gap-3">
+          <img
+            src="https://img5.pic.in.th/file/secure-sv1/2-26c766df69c6cce5.png"
+            class="h-10 w-10 object-contain"
+            alt="ตราสัญลักษณ์โรงเรียน"
+            decoding="async"
+          />
+          <div class="text-base font-bold">โรงเรียนโสตศึกษาจังหวัดกาญจนบุรี</div>
+        </a>
+        <nav class="hidden items-center gap-6 font-medium md:flex" aria-label="เมนูหลัก">
+          <a class="hover:text-yellow-200" href="/">หน้าแรก</a>
+          <a class="hover:text-yellow-200" href="/about/">เกี่ยวกับโรงเรียน</a>
+          <a class="hover:text-yellow-200" href="/media/">สื่อการเรียนรู้</a>
+          <a class="hover:text-yellow-200" href="/plants/">สวนพฤกษศาสตร์</a>
+          <a class="hover:text-yellow-200" href="/learning/" aria-current="page">แหล่งเรียนรู้</a>
+          <a class="hover:text-yellow-200" href="/research/">งานวิจัย</a>
+          <a class="hover:text-yellow-200" href="/contact/">ติดต่อ</a>
+        </nav>
+
+        <button
+          id="menuBtn"
+          type="button"
+          class="inline-flex items-center rounded-xl bg-white/10 px-3 py-2 text-sm font-semibold ring-1 ring-white/20 hover:bg-white/15 md:hidden"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <span class="sr-only">เปิดเมนู</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <path
+              fill-rule="evenodd"
+              d="M3 5h14a1 1 0 0 1 0 2H3a1 1 0 1 1 0-2zm0 6h14a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2zm0 6h14a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobileNav" class="hidden border-t border-white/15 bg-purple-900/40 md:hidden">
+        <nav class="mx-auto grid max-w-7xl gap-1 px-4 py-3 font-medium" aria-label="เมนูมือถือ">
+          <a class="rounded-lg px-3 py-2 hover:bg-white/10" href="/">หน้าแรก</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-white/10" href="/about/">เกี่ยวกับโรงเรียน</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-white/10" href="/media/">สื่อการเรียนรู้</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-white/10" href="/plants/">สวนพฤกษศาสตร์</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-white/10" href="/learning/">แหล่งเรียนรู้</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-white/10" href="/research/">งานวิจัย</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-white/10" href="/contact/">ติดต่อ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-4 py-10">
+      <h1 class="mb-3 text-3xl font-bold">แหล่งเรียนรู้</h1>
+      <p class="mb-6 text-slate-600">
+        หน้านี้เหมาะสำหรับแสดงแหล่งเรียนรู้ภายในโรงเรียน เช่น ห้องเรียนรู้ ห้องปฏิบัติการ มุมหนังสือ สวนพฤกษศาสตร์ ฯลฯ
+      </p>
+
+      <div class="grid gap-4 md:grid-cols-3">
+        <section class="rounded-2xl bg-white p-6 shadow">
+          <h2 class="mb-2 text-lg font-bold">แหล่งเรียนรู้ 1</h2>
+          <p class="text-slate-600">ใส่รายละเอียด/ภาพ/ลิงก์</p>
+        </section>
+        <section class="rounded-2xl bg-white p-6 shadow">
+          <h2 class="mb-2 text-lg font-bold">แหล่งเรียนรู้ 2</h2>
+          <p class="text-slate-600">ใส่รายละเอียด/ภาพ/ลิงก์</p>
+        </section>
+        <section class="rounded-2xl bg-white p-6 shadow">
+          <h2 class="mb-2 text-lg font-bold">แหล่งเรียนรู้ 3</h2>
+          <p class="text-slate-600">ใส่รายละเอียด/ภาพ/ลิงก์</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="bg-slate-900 p-6 text-center text-white">
+      <p class="font-semibold">โรงเรียนโสตศึกษาจังหวัดกาญจนบุรี</p>
+      <p class="text-sm text-white/80">SMART SCHOOL DIGITAL PLATFORM</p>
+    </footer>
+
+    <script src="/assets/site.js" defer></script>
+  </body>
+</html>

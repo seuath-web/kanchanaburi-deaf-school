@@ -1,0 +1,39 @@
+{
+  "media": [
+    {
+      "code": "OC-67-001",
+      "title": "บอร์ดเกมงานช่าง",
+      "teacher": "T001",
+      "category": "OC",
+      "year": "2567"
+    },
+    {
+      "code": "TH-67-001",
+      "title": "มาตราตัวสะกด",
+      "teacher": "T002",
+      "category": "TH",
+      "year": "2567"
+    },
+    {
+      "code": "MA-68-001",
+      "title": "โดมิโนเศษส่วน",
+      "teacher": "T029",
+      "category": "MA",
+      "year": "2568"
+    },
+    {
+      "code": "TH-68-003",
+      "title": "ลูกเต๋าผสมคำ",
+      "teacher": "T018",
+      "category": "TH",
+      "year": "2568"
+    },
+    {
+      "code": "OC-68-006",
+      "title": "ชุดจำลองการต่อไฟฟ้า",
+      "teacher": "T001",
+      "category": "OC",
+      "year": "2568"
+    }
+  ]
+}

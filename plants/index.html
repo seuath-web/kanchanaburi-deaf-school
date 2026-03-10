@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>สารานุกรมพันธุ์ไม้ โรงเรียนโสตศึกษาจังหวัดกาญจนบุรี</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Sarabun", sans-serif;
+      }
+      .card {
+        transition:
+          transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 0.25s ease;
+      }
+      .card:hover {
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+      }
+      .fade-in {
+        animation: fadeIn 0.25s ease both;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .modal-enter {
+        animation: modalIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      @keyframes modalIn {
+        from {
+          opacity: 0;
+          transform: scale(0.96);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gradient-to-br from-purple-50 via-fuchsia-50 to-indigo-50 text-slate-800">
+    <!-- HEADER -->
+    <header class="bg-gradient-to-r from-violet-700 via-purple-700 to-fuchsia-600 text-white shadow-lg">
+      <div class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-5">
+        <img
+          src="https://img5.pic.in.th/file/secure-sv1/2-26c766df69c6cce5.png"
+          class="h-14 w-14 rounded-xl bg-white p-1 object-contain"
+          alt="โลโก้โรงเรียน"
+          decoding="async"
+        />
+        <div>
+          <h1 class="text-2xl font-bold md:text-3xl">สารานุกรมพันธุ์ไม้</h1>
+          <p class="text-white/90">โรงเรียนโสตศึกษาจังหวัดกาญจนบุรี • รองรับภาษามือ</p>
+        </div>
+        <a
+          href="/"
+          class="ml-auto hidden rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/25 hover:bg-white/15 sm:inline-flex"
+          >← หน้าแรก</a
+        >
+      </div>
+    </header>
+
+    <!-- SEARCH -->
+    <section class="mx-auto max-w-6xl px-4 py-4">
+      <input
+        id="search"
+        type="text"
+        placeholder="ค้นหาชื่อต้นไม้..."
+        class="w-full rounded-xl border p-3 focus:outline-none focus:ring-2 focus:ring-purple-500"
+      />
+    </section>
+
+	    <!-- LEGEND + FILTER -->
+	    <section class="mx-auto max-w-6xl px-4 pb-4">
+	      <div class="rounded-2xl bg-white p-4 shadow">
+	        <div class="mb-2 text-sm font-semibold">ตัวกรองตามคุณลักษณะ</div>
+	        <div class="flex flex-wrap gap-2" id="tagFilters"></div>
+	      </div>
+	    </section>
+	
+	    <!-- QR DOWNLOAD TOOLS -->
+	    <section class="mx-auto max-w-6xl px-4 pb-4">
+	      <div class="rounded-2xl bg-white p-4 shadow">
+	        <div class="flex flex-wrap items-center gap-2">
+	          <div class="text-sm font-semibold">ดาวน์โหลด QR</div>
+	          <div id="qrSelectedCount" class="text-xs text-slate-500">เลือก 0 ต้น</div>
+	          <div class="ml-auto flex flex-wrap gap-2">
+	            <button
+	              id="downloadAllQrBtn"
+	              type="button"
+	              class="rounded-xl bg-purple-600 px-4 py-2 text-sm font-semibold text-white hover:bg-purple-700"
+	            >
+	              ดาวน์โหลดทั้งหมด (ZIP)
+	            </button>
+	            <button
+	              id="toggleSelectModeBtn"
+	              type="button"
+	              class="rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-200"
+	            >
+	              โหมดเลือก
+	            </button>
+	            <button
+	              id="selectAllVisibleBtn"
+	              type="button"
+	              class="rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-200"
+	            >
+	              เลือกทั้งหมดที่แสดง
+	            </button>
+	            <button
+	              id="clearSelectedBtn"
+	              type="button"
+	              class="rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-200"
+	            >
+	              ล้างที่เลือก
+	            </button>
+	            <button
+	              id="downloadSelectedQrBtn"
+	              type="button"
+	              disabled
+	              class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
+	            >
+	              ดาวน์โหลดที่เลือก (ZIP)
+	            </button>
+	          </div>
+	        </div>
+	        <p class="mt-2 text-xs text-slate-500">* สร้างไฟล์ ZIP อาจใช้เวลาสักครู่ (ขึ้นอยู่กับจำนวนต้นไม้)</p>
+	      </div>
+	    </section>
+
+	    <!-- GRID -->
+	    <section class="mx-auto max-w-6xl px-4 pb-16">
+	      <div id="plantGrid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+	    </section>
+
+    <!-- MODAL DETAIL -->
+    <div
+      id="modal"
+      class="fixed inset-0 hidden items-center justify-center bg-black/50 p-3"
+      onclick="backdropClose(event)"
+    >
+      <div class="modal-enter relative max-h-[92vh] w-full max-w-3xl overflow-hidden rounded-2xl bg-white">
+        <button onclick="closeModal()" class="absolute right-4 top-3 z-10 text-slate-500">✕</button>
+        <div id="modalContent" class="flex h-full flex-col"></div>
+      </div>
+    </div>
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div
+      id="loginModal"
+      class="fixed inset-0 hidden items-center justify-center bg-black/50 p-4"
+      onclick="closeLogin(event)"
+    >
+      <div class="modal-enter w-full max-w-sm rounded-2xl bg-white p-5" onclick="event.stopPropagation()">
+        <div class="mb-2 flex items-center justify-between">
+          <h3 class="text-lg font-bold">เข้าสู่ระบบผู้ดูแล</h3>
+          <button onclick="forceCloseLogin()" class="text-slate-400 hover:text-red-500">✕</button>
+        </div>
+        <p class="mb-3 text-xs text-slate-500">
+          หมายเหตุ: ข้อมูลที่แก้ไขจะถูกบันทึกไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น
+        </p>
+        <input id="adminPass" type="password" placeholder="กรอกรหัสผ่าน" class="mb-3 w-full rounded border p-2" />
+        <button onclick="loginAdmin()" class="w-full rounded bg-purple-600 py-2 text-white">เข้าสู่ระบบ</button>
+        <button onclick="forceCloseLogin()" class="mt-2 w-full text-sm text-slate-500">ยกเลิก</button>
+        <p id="loginErr" class="mt-2 hidden text-sm text-red-500">รหัสไม่ถูกต้อง</p>
+      </div>
+    </div>
+
+    <!-- ADMIN FLOAT BUTTON -->
+    <button
+      id="adminBtn"
+      class="fixed bottom-6 right-6 rounded-full bg-purple-600 px-5 py-3 text-white shadow-lg hover:bg-purple-700"
+    >
+      Admin
+    </button>
+
+    <!-- ADMIN PANEL -->
+    <div id="adminPanel" class="fixed inset-0 hidden items-center justify-center bg-black/50 p-4">
+      <div class="modal-enter w-full max-w-3xl rounded-2xl bg-white p-5">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold">จัดการข้อมูลต้นไม้</h3>
+          <div class="flex items-center gap-2">
+            <button
+              onclick="exportPlants()"
+              class="rounded-lg border border-purple-200 bg-white px-3 py-2 text-sm text-purple-700 hover:bg-purple-50"
+            >
+              Export JSON
+            </button>
+            <button
+              onclick="triggerImport()"
+              class="rounded-lg border border-purple-200 bg-white px-3 py-2 text-sm text-purple-700 hover:bg-purple-50"
+            >
+              Import JSON
+            </button>
+            <button
+              onclick="resetPlants()"
+              class="rounded-lg border border-red-200 bg-white px-3 py-2 text-sm text-red-600 hover:bg-red-50"
+            >
+              Reset
+            </button>
+            <button onclick="toggleAdmin()" class="px-2 py-2 text-slate-500 hover:text-slate-800">✕</button>
+          </div>
+        </div>
+
+        <input id="importFile" class="hidden" type="file" accept="application/json" onchange="importPlants(event)" />
+
+        <div class="mb-3">
+          <label class="text-sm font-semibold">เลือกต้นไม้เพื่อแก้ไข</label>
+          <select id="plantSelect" class="mt-1 w-full rounded border p-2" onchange="loadSelectedPlant()"></select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-sm">
+          <input
+            id="a_id"
+            placeholder="ID สำหรับ QR (แนะนำไม่เปลี่ยนภายหลัง) เช่น tree-01"
+            class="col-span-2 rounded border p-2"
+          />
+          <input id="a_name" placeholder="ชื่อไทย" class="rounded border p-2" />
+          <input id="a_sci" placeholder="ชื่อวิทย์" class="rounded border p-2" />
+          <input id="a_common" placeholder="ชื่อสามัญ" class="rounded border p-2" />
+          <input id="a_family" placeholder="วงศ์" class="rounded border p-2" />
+          <input id="a_tags" placeholder="tags เช่น edible,fragrant" class="col-span-2 rounded border p-2" />
+	          <input
+	            id="a_img"
+	            placeholder="รูป: ใส่ชื่อไฟล์ เช่น tree-01.jpg (ใช้ /thumb/ และ /full/ อัตโนมัติ) หรือกำหนดแยก thumb|full เช่น a.jpg|b.webp หรือใส่ URL"
+	            class="col-span-2 rounded border p-2"
+	          />
+          <input id="a_vid" placeholder="URL วิดีโอ embed" class="col-span-2 rounded border p-2" />
+          <textarea id="a_desc" placeholder="คำอธิบาย" class="col-span-2 rounded border p-2"></textarea>
+          <textarea id="a_high" placeholder="ลักษณะเด่น" class="col-span-2 rounded border p-2"></textarea>
+        </div>
+        <button onclick="saveAdmin()" class="mt-3 w-full rounded bg-purple-600 py-2 text-white">บันทึก</button>
+      </div>
+    </div>
+
+    <footer class="bg-slate-900 py-4 text-center text-white">
+      © 2026 โรงเรียนโสตศึกษาจังหวัดกาญจนบุรี<br />
+      <span class="text-sm text-white/80">ผู้รับผิดชอบโครงการแหล่งเรียนรู้ภายในสถานศึกษา: ธนชัย นพวัฒน์</span>
+    </footer>
+
+    <!-- FEEDBACK BUTTON -->
+    <button
+      onclick="openFeedback()"
+      class="fixed bottom-6 left-6 rounded-full bg-pink-600 px-4 py-3 text-white shadow-lg hover:bg-pink-700"
+    >
+      เสนอแนะ
+    </button>
+
+    <!-- FEEDBACK MODAL -->
+    <div
+      id="feedbackModal"
+      class="fixed inset-0 hidden items-center justify-center bg-black/50 p-4"
+      onclick="closeFeedback(event)"
+    >
+      <div class="w-full max-w-lg rounded-2xl bg-white p-5" onclick="event.stopPropagation()">
+        <div class="mb-2 flex items-center justify-between">
+          <h3 class="text-lg font-bold">ส่งข้อเสนอแนะ</h3>
+          <button onclick="forceCloseFeedback()">✕</button>
+        </div>
+        <form onsubmit="submitFeedback(event)" class="space-y-3">
+          <input id="fbEmail" required type="email" placeholder="อีเมลของคุณ" class="w-full rounded border p-2" />
+          <textarea
+            id="fbMsg"
+            required
+            placeholder="ข้อเสนอแนะ..."
+            class="h-28 w-full rounded border p-2"
+          ></textarea>
+          <button class="w-full rounded bg-purple-600 py-2 text-white">ส่งข้อเสนอแนะ</button>
+        </form>
+        <p class="mt-2 text-xs text-slate-400">* ข้อมูลจะถูกบันทึกลง Google Sheet อัตโนมัติ</p>
+      </div>
+	    </div>
+	
+	    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js"></script>
+	    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+	    <script>
+	      // ===== TAG META =====
+	      const tagMeta = {
+	        toxic: { label: "☠️ มีพิษ", chip: "bg-red-100 text-red-700 border-red-200", active: "bg-red-600 text-white" },
+	        fragrant: {
+	          label: "🌸 กลิ่นหอม",
+          chip: "bg-pink-100 text-pink-700 border-pink-200",
+          active: "bg-pink-600 text-white",
+        },
+        smelly: {
+          label: "🤢 กลิ่นแรง",
+          chip: "bg-amber-100 text-amber-800 border-amber-200",
+          active: "bg-amber-600 text-white",
+        },
+        edible: {
+          label: "🍽 กินได้",
+          chip: "bg-emerald-100 text-emerald-700 border-emerald-200",
+          active: "bg-emerald-600 text-white",
+        },
+        ornamental: {
+          label: "🌿 ไม้ประดับ",
+          chip: "bg-sky-100 text-sky-700 border-sky-200",
+          active: "bg-sky-600 text-white",
+        },
+      };
+      const allTags = Object.keys(tagMeta);
+      let activeTag = null;
+
+      // ===== ADMIN AUTH STATE =====
+      let adminAuth = false;
+
+	      // ===== STORAGE =====
+	      const STORAGE_KEY = "plantsData_v1";
+	      const LEGACY_CUSTOM_KEY = "customPlants";
+	      const BASE_VERSION_KEY = "plantsBaseVersion_v1";
+	      const BASE_DATA_VERSION = 4;
+
+      const clonePlants = (list) =>
+        (list || []).map((p) => ({ ...p, tags: Array.isArray(p.tags) ? [...p.tags] : [] }));
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#39;");
+      }
+
+	      function sanitizeUrl(value) {
+	        const raw = String(value ?? "").trim();
+	        if (!raw) return "";
+	        try {
+	          const parsed = new URL(raw, window.location.href);
+	          if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return "";
+	          return parsed.toString();
+	        } catch {
+	          return "";
+	        }
+	      }
+	
+	      function sanitizeSingleImageRef(value) {
+	        const raw = String(value ?? "").trim();
+	        if (!raw) return "";
+	
+	        // Block unsafe schemes (allow only http/https when a scheme is present)
+	        const schemeMatch = raw.match(/^([a-z][a-z0-9+.-]*):/i);
+	        if (schemeMatch) {
+	          const scheme = schemeMatch[1].toLowerCase();
+	          if (scheme !== "http" && scheme !== "https") return "";
+	        }
+	
+	        // Basic HTML injection guard (we already escapeHtml, but keep it strict)
+	        if (/[<>"'`]/.test(raw)) return "";
+	
+	        // Path traversal guard for local refs
+	        if (raw.includes("..")) return "";
+	
+	        return raw;
+	      }
+	
+	      // รองรับรูปแบบ: "file.jpg" (ใช้ /thumb/ + /full/ อัตโนมัติ)
+	      // หรือ: "thumb.jpg|full.webp" (กำหนดแยก)
+	      function sanitizeImageRef(value) {
+	        const raw = String(value ?? "").trim();
+	        if (!raw) return "";
+	        const pipeIndex = raw.indexOf("|");
+	        if (pipeIndex < 0) return sanitizeSingleImageRef(raw);
+	
+	        const left = sanitizeSingleImageRef(raw.slice(0, pipeIndex));
+	        const right = sanitizeSingleImageRef(raw.slice(pipeIndex + 1));
+	
+	        if (left && right) return `${left}|${right}`;
+	        return left || right || "";
+	      }
+	
+	      function splitThumbFullImageRef(imageRef) {
+	        const raw = String(imageRef ?? "").trim();
+	        if (!raw) return { thumb: "", full: "" };
+	        const pipeIndex = raw.indexOf("|");
+	        if (pipeIndex < 0) return { thumb: raw, full: raw };
+	
+	        const left = raw.slice(0, pipeIndex).trim();
+	        const right = raw.slice(pipeIndex + 1).trim();
+	
+	        return {
+	          thumb: left || right,
+	          full: right || left,
+	        };
+	      }
+	
+	      function resolveThumbImageUrl(imageRef) {
+	        const { thumb } = splitThumbFullImageRef(imageRef);
+	        const raw = String(thumb ?? "").trim();
+	        if (!raw) return "";
+	        if (/^https?:\/\//i.test(raw)) return raw;
+	        if (!raw.includes("/")) return `/thumb/${raw}`;
+	        const path = raw.startsWith("/") ? raw : `/${raw}`;
+	        if (path.startsWith("/full/")) return path.replace("/full/", "/thumb/");
+	        return path;
+	      }
+	
+	      function resolveFullImageUrl(imageRef) {
+	        const { full } = splitThumbFullImageRef(imageRef);
+	        const raw = String(full ?? "").trim();
+	        if (!raw) return "";
+	        if (/^https?:\/\//i.test(raw)) return raw;
+	        if (!raw.includes("/")) return `/full/${raw}`;
+	        const path = raw.startsWith("/") ? raw : `/${raw}`;
+	        if (path.startsWith("/thumb/")) return path.replace("/thumb/", "/full/");
+	        return path;
+	      }
+
+      function sanitizeId(value) {
+        return String(value ?? "")
+          .trim()
+          .toLowerCase()
+          .replaceAll(/\s+/g, "-")
+          .replaceAll(/[^a-z0-9-_]/g, "-")
+          .replaceAll(/-+/g, "-")
+          .replaceAll(/^-|-$/g, "")
+          .slice(0, 64);
+      }
+
+      function fnv1a32(str, start = 0x811c9dc5) {
+        let hash = start >>> 0;
+        for (let i = 0; i < str.length; i++) {
+          hash ^= str.charCodeAt(i);
+          hash = Math.imul(hash, 0x01000193);
+        }
+        return hash >>> 0;
+      }
+
+      function autoPlantId(seedText) {
+        const seed = String(seedText ?? "").trim();
+        if (!seed) return "";
+        const a = fnv1a32(seed, 0x811c9dc5).toString(36);
+        const b = fnv1a32(seed, 0x811c9dc5 ^ 0x9e3779b9).toString(36);
+        return `p-${a}${b}`;
+      }
+
+      function ensureUniquePlantIds(list) {
+        const seen = new Set();
+        (list || []).forEach((p) => {
+          const seed = `${p?.name || ""}|${p?.sci || ""}|${p?.common || ""}|${p?.family || ""}`;
+          let base = sanitizeId(p?.id) || autoPlantId(seed);
+          if (!base) base = "p-unknown";
+          let id = base;
+          let i = 2;
+          while (seen.has(id)) {
+            id = `${base}-${i}`;
+            i++;
+          }
+          p.id = id;
+          seen.add(id);
+        });
+      }
+
+      function getPlantDeepLink(plantId) {
+        const url = new URL("/plants/", window.location.href);
+        url.searchParams.set("p", sanitizeId(plantId));
+        return url.toString();
+      }
+
+      function setUrlPlantId(plantId) {
+        try {
+          const url = new URL(window.location.href);
+          const value = sanitizeId(plantId);
+          if (value) url.searchParams.set("p", value);
+          else url.searchParams.delete("p");
+          history.replaceState(null, "", url.toString());
+        } catch {}
+      }
+
+      function getUrlPlantId() {
+        try {
+          const url = new URL(window.location.href);
+          return sanitizeId(url.searchParams.get("p"));
+        } catch {
+          return "";
+        }
+      }
+
+      function getQrImageUrl(text, size = 260) {
+        const n = Number(size);
+        const s = Number.isFinite(n) ? Math.max(120, Math.min(900, Math.floor(n))) : 260;
+        return `https://api.qrserver.com/v1/create-qr-code/?size=${s}x${s}&format=svg&data=${encodeURIComponent(
+          String(text ?? ""),
+        )}`;
+      }
+
+      async function copyText(text) {
+        const value = String(text ?? "");
+        try {
+          await navigator.clipboard.writeText(value);
+          alert("คัดลอกลิงก์แล้ว");
+        } catch {
+          window.prompt("คัดลอกลิงก์นี้", value);
+        }
+      }
+
+	      function normalizePlant(input) {
+	        const tags = Array.isArray(input?.tags)
+	          ? input.tags.map((t) => String(t ?? "").trim()).filter(Boolean)
+	          : String(input?.tags ?? "")
+	              .split(",")
+	              .map((t) => t.trim())
+	              .filter(Boolean);
+
+	        const normalized = {
+	          id: sanitizeId(input?.id ?? ""),
+	          name: String(input?.name ?? "").trim(),
+	          sci: String(input?.sci ?? "").trim(),
+	          common: String(input?.common ?? "").trim(),
+	          family: String(input?.family ?? "").trim(),
+	          desc: String(input?.desc ?? "").trim(),
+	          highlight: String(input?.highlight ?? "").trim(),
+	          tags,
+	          image: sanitizeImageRef(input?.image ?? ""),
+	          video: sanitizeUrl(input?.video ?? ""),
+	        };
+
+        if (!normalized.id) {
+          normalized.id = autoPlantId(
+            `${normalized.name}|${normalized.sci}|${normalized.common}|${normalized.family}`,
+          );
+        }
+
+	        return normalized;
+	      }
+	
+	      function getStoredBaseVersion() {
+	        try {
+	          const raw = localStorage.getItem(BASE_VERSION_KEY);
+	          const n = Number(raw);
+	          return Number.isFinite(n) ? n : 0;
+	        } catch {
+	          return 0;
+	        }
+	      }
+	
+	      function setStoredBaseVersion(version) {
+	        try {
+	          const n = Number(version);
+	          localStorage.setItem(BASE_VERSION_KEY, String(Number.isFinite(n) ? n : 0));
+	        } catch {}
+	      }
+	
+	      function isPlaceholderImage(value) {
+	        const raw = String(value ?? "").trim();
+	        if (!raw) return true;
+	        return raw.includes("PUT_IMAGE_URL_HERE");
+	      }
+	
+	      function maybeMergeBasePlants(existingList) {
+	        const list = Array.isArray(existingList) ? existingList : [];
+	        const storedVersion = getStoredBaseVersion();
+	        if (storedVersion >= BASE_DATA_VERSION) return list;
+	
+	        const base = clonePlants(basePlants).map(normalizePlant);
+	        ensureUniquePlantIds(base);
+	
+	        const existingById = new Map(list.map((p) => [sanitizeId(p?.id), p]));
+	        const existingIds = new Set(existingById.keys());
+	        const hasOverlap = base.some((p) => p?.id && existingIds.has(p.id));
+	
+	        if (!hasOverlap) {
+	          // กรณีเป็นชุดข้อมูลนำเข้า/ชุดข้อมูลใหม่ที่ไม่เกี่ยวกับ basePlants: ไม่ merge
+	          setStoredBaseVersion(BASE_DATA_VERSION);
+	          return list;
+	        }
+	
+	        base.forEach((p) => {
+	          if (!p?.id) return;
+	
+	          const existing = existingById.get(p.id);
+	          if (existing) {
+	            // อัปเดตรูปเฉพาะกรณีที่ข้อมูลเดิมยังเป็น placeholder
+	            if (isPlaceholderImage(existing.image) && !isPlaceholderImage(p.image)) {
+	              existing.image = p.image;
+	            }
+	            return;
+	          }
+	
+	          list.push(p);
+	          existingById.set(p.id, p);
+	          existingIds.add(p.id);
+	        });
+	
+	        setStoredBaseVersion(BASE_DATA_VERSION);
+	        return list;
+	      }
+
+	      function loadPlants() {
+	        try {
+	          const raw = localStorage.getItem(STORAGE_KEY);
+	          if (raw) {
+	            const parsed = JSON.parse(raw);
+	            if (Array.isArray(parsed)) {
+	              const list = parsed.map(normalizePlant);
+	              ensureUniquePlantIds(list);
+	              return maybeMergeBasePlants(list);
+	            }
+	          }
+	        } catch {}
+
+	        // Migration from legacy "customPlants"
+	        try {
+	          const legacyRaw = localStorage.getItem(LEGACY_CUSTOM_KEY);
+	          if (legacyRaw) {
+	            const legacy = JSON.parse(legacyRaw);
+	            if (Array.isArray(legacy)) {
+	              const combined = [...clonePlants(basePlants), ...legacy.map(normalizePlant)];
+	              ensureUniquePlantIds(combined);
+	              setStoredBaseVersion(BASE_DATA_VERSION);
+	              savePlants(combined);
+	              return combined;
+	            }
+	          }
+	        } catch {}
+
+	        const defaults = clonePlants(basePlants).map(normalizePlant);
+	        ensureUniquePlantIds(defaults);
+	        setStoredBaseVersion(BASE_DATA_VERSION);
+	        savePlants(defaults);
+	        return defaults;
+	      }
+
+      function savePlants(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify((list || []).map(normalizePlant)));
+        } catch {}
+      }
+
+      // ===== BASE DATA =====
+      const basePlants = [
+	        {
+	          name: "ลีลาวดี",
+	          sci: "Plumeria rubra",
+	          common: "Frangipani",
+	          family: "APOCYNACEAE",
+	          desc: "ไม้ดอกหอมที่นิยมปลูกประดับ",
+	          highlight: "ดอกหอม ยางมีพิษ",
+	          tags: ["fragrant", "toxic", "ornamental"],
+	          image:
+	            "https://img5.pic.in.th/file/secure-sv1/Plumeria-alba.jpg|https://img5.pic.in.th/file/secure-sv1/Plumeria-rubra.jpg",
+	          video: "PUT_VIDEO_URL_HERE",
+	        },
+	        {
+	          name: "ขานาง",
+	          sci: "Homalium tomentosum",
+	          common: "Burma lancewood",
+	          family: "SALICACEAE",
+	          desc: "ไม้ยืนต้นขนาดใหญ่ในป่าไทย",
+	          highlight: "ไม้สูงทรงสวย",
+	          tags: ["ornamental"],
+	          image:
+	            "https://img2.pic.in.th/Homalium-tomentosum.jpg|https://img2.pic.in.th/Homalim_tomentosum1.jpg",
+	          video: "PUT_VIDEO_URL_HERE",
+	        },
+	        {
+	          name: "หว้า",
+	          sci: "Syzygium cumini",
+	          common: "Java Plum",
+	          family: "MYRTACEAE",
+	          desc: "ไม้ผลพื้นบ้านให้ร่มเงา",
+	          highlight: "ผลม่วงดำกินได้",
+	          tags: ["edible", "ornamental"],
+	          image: "syzygium-cumini.jpg|syzygium-cumini.jpg",
+	          video: "PUT_VIDEO_URL_HERE",
+	        },
+	        {
+	          name: "สะเดา",
+	          sci: "Azadirachta indica",
+	          common: "Neem",
+	          family: "MELIACEAE",
+	          desc: "ไม้สมุนไพร",
+	          highlight: "ใบขมใช้ยา",
+	          tags: ["edible"],
+	          image:
+	            "Neem_(Azadirachta_indica)_in_Hyderabad_W_IMG_6976.jpg|Neem_(Azadirachta_indica)_in_Hyderabad_W_IMG_6976.jpg",
+	          video: "PUT_VIDEO_URL_HERE",
+	        },
+	        {
+	          name: "มะขาม",
+	          sci: "Tamarindus indica",
+	          common: "Tamarind",
+	          family: "FABACEAE",
+	          desc: "ไม้ผลเศรษฐกิจ",
+	          highlight: "ฝักเปรี้ยวอมหวาน",
+	          tags: ["edible"],
+	          image: "makam.jpg|Tamarindus indica.jpg",
+	          video: "PUT_VIDEO_URL_HERE",
+	        },
+	        {
+	          name: "ตะลิงปลิง",
+	          sci: "Averrhoa bilimbi",
+	          common: "Bilimbi",
+	          family: "OXALIDACEAE",
+	          desc: "ผลเปรี้ยวจัด",
+	          highlight: "ผลเขียวกินได้",
+	          tags: ["edible"],
+	          image: "https://img5.pic.in.th/file/secure-sv1/Bilimbi11.jpg|https://img5.pic.in.th/file/secure-sv1/Bilimbi11.jpg",
+	          video: "PUT_VIDEO_URL_HERE",
+	        },
+	        {
+	          name: "สัก",
+	          sci: "Tectona grandis",
+	          common: "Teak",
+	          family: "LAMIACEAE",
+	          desc: "ไม้เศรษฐกิจ",
+	          highlight: "เนื้อไม้แข็ง",
+	          tags: ["ornamental"],
+	          image:
+	            "https://img2.pic.in.th/Tectona-grandis.jpg|https://img5.pic.in.th/file/secure-sv1/71deaaec99b5e7c00873530643bb52be.jpeg",
+	          video: "PUT_VIDEO_URL_HERE",
+	        },
+		        {
+		          name: "ราชพฤกษ์",
+		          sci: "Cassia fistula",
+		          common: "Golden Shower",
+		          family: "FABACEAE",
+	          desc: "ดอกไม้ประจำชาติ",
+	          highlight: "ดอกเหลืองสวย",
+	          tags: ["fragrant", "ornamental"],
+	          image: "koon.jpg|Cassia fistula.jpg",
+	          video: "PUT_VIDEO_URL_HERE",
+	        },
+	        {
+	          name: "มะม่วง",
+	          sci: "Mangifera indica",
+	          common: "Mango",
+	          family: "ANACARDIACEAE",
+	          desc: "ไม้ผลยอดนิยม",
+	          highlight: "ผลหวานหอม",
+	          tags: ["edible", "fragrant"],
+	          image:
+	            "https://img5.pic.in.th/file/secure-sv1/.jpg1_.jpg.jpg|https://img5.pic.in.th/file/secure-sv1/mango.webp",
+	          video: "PUT_VIDEO_URL_HERE",
+	        },
+	        {
+	          name: "ขี้เหล็ก",
+	          sci: "Senna siamea",
+	          common: "Kassod",
+	          family: "FABACEAE",
+	          desc: "ไม้พื้นบ้าน",
+	          highlight: "ใบกินได้",
+	          tags: ["edible"],
+	          image:
+	            "https://img2.pic.in.th/Kassod_Senna_siamea_flowers_W_IMG_0540.jpg|https://img2.pic.in.th/3609f98042e4a098f7c.jpg",
+	          video: "PUT_VIDEO_URL_HERE",
+	        },
+	        {
+	          name: "อโศกอินเดีย",
+	          sci: "Polyalthia longifolia",
+	          common: "Indian Mast",
+	          family: "ANNONACEAE",
+	          desc: "ไม้ประดับทรงสูง",
+	          highlight: "ทรงเรียว",
+	          tags: ["ornamental"],
+	          image:
+	            "https://img2.pic.in.th/Polyalthia-longifolia.jpeg|https://img2.pic.in.th/3d7baa487ef62cfa33d630a86bb2b7a7.jpeg",
+	          video: "PUT_VIDEO_URL_HERE",
+	        },
+	        {
+	          name: "ปาล์มฟอกซ์เทล",
+	          sci: "Wodyetia bifurcata",
+	          common: "Foxtail Palm",
+	          family: "ARECACEAE",
+	          desc: "ปาล์มสวย",
+	          highlight: "ใบพุ่มฟู",
+	          tags: ["ornamental"],
+	          image: "https://img5.pic.in.th/file/secure-sv1/Wodyetia-bifurcata.jpg|https://img2.pic.in.th/foketel.jpg",
+	          video: "PUT_VIDEO_URL_HERE",
+	        },
+	        {
+	          name: "หูกระจง",
+	          sci: "Terminalia catappa",
+	          common: "Tropical Almond",
+	          family: "COMBRETACEAE",
+	          desc: "ไม้ให้ร่ม",
+	          highlight: "ใบใหญ่",
+	          tags: ["edible", "ornamental"],
+	          image: "https://img2.pic.in.th/Terminalia-catappa.jpg|https://img2.pic.in.th/tree_115_3.jpg",
+	          video: "PUT_VIDEO_URL_HERE",
+	        },
+	        {
+	          name: "ปาล์มพัด",
+	          sci: "Livistona rotundifolia",
+	          common: "Fan Palm",
+	          family: "ARECACEAE",
+	          desc: "ปาล์มใบพัด",
+	          highlight: "ใบกลม",
+	          tags: ["ornamental"],
+	          image: "Livistona rotundifolia.jpeg|Livistona rotundifolia.jpeg",
+	          video: "PUT_VIDEO_URL_HERE",
+	        },
+	        {
+	          name: "พยูง",
+	          sci: "Dalbergia cochinchinensis",
+	          common: "Rosewood",
+	          family: "FABACEAE",
+	          desc: "ไม้หวงห้าม",
+	          highlight: "ไม้ลายสวย",
+	          tags: ["ornamental"],
+	          image: "payung.jpg|Dalbergia cochinchinensis1.jpeg",
+	          video: "PUT_VIDEO_URL_HERE",
+	        },
+	        {
+	          name: "ทองกวาว",
+	          sci: "Butea monosperma",
+	          common: "Flame",
+	          family: "FABACEAE",
+	          desc: "ดอกสีส้ม",
+	          highlight: "ดอกสด",
+	          tags: ["fragrant", "ornamental"],
+	          image: "https://img2.pic.in.th/tong.jpg|https://img2.pic.in.th/F255E0AA1F.jpg",
+	          video: "PUT_VIDEO_URL_HERE",
+	        },
+	        {
+	          name: "กล้วย",
+	          sci: "Musa spp.",
+	          common: "Banana",
+	          family: "MUSACEAE",
+	          desc: "พืชอาหาร",
+	          highlight: "ผลกินได้",
+	          tags: ["edible"],
+	          image:
+	            "https://img5.pic.in.th/file/secure-sv1/banana8b43d5ca92e3f64f.jpg|https://img2.pic.in.th/Luxor_Banana_Island_Banana_Tree_Egypt_Oct_2004.jpg",
+	          video: "PUT_VIDEO_URL_HERE",
+	        },
+	        {
+	          name: "แปรงล้างขวด",
+	          sci: "Callistemon citrinus",
+	          common: "Bottlebrush",
+	          family: "MYRTACEAE",
+	          desc: "ไม้ดอก",
+	          highlight: "ดอกแดง",
+	          tags: ["fragrant", "ornamental"],
+	          image: "pang.jpg|bottle-brush.jpg",
+	          video: "PUT_VIDEO_URL_HERE",
+	        },
+	        {
+	          name: "ประดู่",
+	          sci: "Pterocarpus macrocarpus",
+	          common: "Padauk",
+	          family: "FABACEAE",
+	          desc: "ไม้เนื้อแข็ง",
+	          highlight: "ไม้ทน",
+	          tags: ["ornamental"],
+	          image:
+	            "https://img2.pic.in.th/padoo.webp|https://img2.pic.in.th/3cc492fdd648970c1c0a2e42a8d66454.jpeg",
+	          video: "PUT_VIDEO_URL_HERE",
+	        },
+	        {
+	          name: "เหลืองปรีดียาธร",
+	          sci: "Peltophorum pterocarpum",
+	          common: "Yellow Flame",
+	          family: "FABACEAE",
+	          desc: "ดอกเหลือง",
+	          highlight: "ดอกเป็นช่อ",
+	          tags: ["fragrant", "ornamental"],
+	          image: "https://img5.pic.in.th/file/secure-sv1/yello.jpg|https://img2.pic.in.th/Peltophorum-pterocarpum.jpg",
+	          video: "PUT_VIDEO_URL_HERE",
+	        },
+	        {
+	          name: "ตีนเป็ด",
+	          sci: "Alstonia scholaris",
+	          common: "Devil Tree",
+	          family: "APOCYNACEAE",
+	          desc: "มีกลิ่นแรง",
+	          highlight: "ยางมีพิษ",
+	          tags: ["toxic", "smelly", "ornamental"],
+	          image: "p36779180616.jpg|สัตบรรณP01701t.jpg",
+	          video: "PUT_VIDEO_URL_HERE",
+	        },
+            {
+               name: "คริสติน่า",
+               sci: "Syzygium australe",
+               common: "Brush Cherry",
+               family: "MYRTACEAE",
+               desc: "ไม้พุ่มหรือไม้ต้นขนาดเล็ก นิยมปลูกเป็นไม้ประดับและแนวรั้ว",
+               highlight: "ใบแน่น ตัดแต่งทรงได้ ผลสีแดง",
+               tags: ["ornamental"],
+               image:
+                "https://img5.pic.in.th/file/secure-sv1/crintina.jpg|https://img2.pic.in.th/Dalbergia-cochinchinensis1.jpeg",
+               video: "",
+            },
+            {
+                name: "ทองนพเก้า",
+                sci: "Senna spectabilis 'Aurea'",
+                common: "Golden Senna",
+                family: "FABACEAE",
+                desc: "ไม้ยืนต้นขนาดกลางที่พัฒนาสายพันธุ์ให้มีใบสีเหลืองทอง นิยมปลูกเป็นไม้ประดับให้สีสันในสวน",
+                highlight: "ใบสีเหลืองทอง ดอกเหลืองสด ทรงพุ่มสวย",
+                tags: ["ornamental"],
+                image: "https://img2.pic.in.th/npuecw.jpg|https://img2.pic.in.th/647688615_10237396229103566_6099420006952700976_n.jpg",
+                video: ""
+            },
+            {
+                name: "ชาฮกเกี้ยน",
+                sci: "Ehretia microphylla (Carmona retusa)",
+                common: "Fukien Tea Tree",
+                family: "BORAGINACEAE",
+                desc: "ไม้พุ่มหรือไม้ต้นขนาดเล็ก นิยมปลูกเป็นไม้ประดับและทำบอนไซ มีดอกสีขาวขนาดเล็กและผลกลมสีเขียวถึงแดง",
+                highlight: "ใบเล็ก ดอกสีขาว ผลกลม นิยมทำบอนไซ",
+                tags: ["ornamental"],
+                image: "https://img5.pic.in.th/file/secure-sv1/33dbf6b5-38a4-4612-aaa8-bf63102300cd.jpg|https://img2.pic.in.th/maxresdefault08f9ad5b5aeffb5e.jpg",
+                video: ""
+            },
+            ];
+
+      let plants = loadPlants();
+      ensureUniquePlantIds(plants);
+      savePlants(plants);
+
+	      const grid = document.getElementById("plantGrid");
+	      const search = document.getElementById("search");
+	      const filterWrap = document.getElementById("tagFilters");
+	
+	      // ===== QR DOWNLOAD / SELECTION =====
+	      const qrSelectedCountEl = document.getElementById("qrSelectedCount");
+	      const downloadAllQrBtn = document.getElementById("downloadAllQrBtn");
+	      const toggleSelectModeBtn = document.getElementById("toggleSelectModeBtn");
+	      const selectAllVisibleBtn = document.getElementById("selectAllVisibleBtn");
+	      const clearSelectedBtn = document.getElementById("clearSelectedBtn");
+	      const downloadSelectedQrBtn = document.getElementById("downloadSelectedQrBtn");
+	
+	      let qrSelectMode = false;
+	      let qrBusy = false;
+	      const selectedPlantIds = new Set();
+	
+	      function updateQrUi(statusText = "") {
+	        if (qrSelectedCountEl) {
+	          const base = `เลือก ${selectedPlantIds.size} ต้น`;
+	          qrSelectedCountEl.textContent = statusText ? `${base} • ${statusText}` : base;
+	        }
+	
+	        if (downloadSelectedQrBtn) {
+	          downloadSelectedQrBtn.disabled = qrBusy || selectedPlantIds.size === 0;
+	        }
+	
+	        if (downloadAllQrBtn) downloadAllQrBtn.disabled = qrBusy;
+	        if (toggleSelectModeBtn) toggleSelectModeBtn.disabled = qrBusy;
+	        if (selectAllVisibleBtn) selectAllVisibleBtn.disabled = qrBusy;
+	        if (clearSelectedBtn) clearSelectedBtn.disabled = qrBusy;
+	
+	        if (toggleSelectModeBtn) {
+	          toggleSelectModeBtn.textContent = qrSelectMode ? "โหมดเลือก: เปิด" : "โหมดเลือก";
+	          toggleSelectModeBtn.classList.toggle("bg-purple-600", qrSelectMode);
+	          toggleSelectModeBtn.classList.toggle("text-white", qrSelectMode);
+	          toggleSelectModeBtn.classList.toggle("hover:bg-purple-700", qrSelectMode);
+	          toggleSelectModeBtn.classList.toggle("bg-slate-100", !qrSelectMode);
+	          toggleSelectModeBtn.classList.toggle("text-slate-800", !qrSelectMode);
+	          toggleSelectModeBtn.classList.toggle("hover:bg-slate-200", !qrSelectMode);
+	        }
+	      }
+	
+	      function setQrBusy(value, statusText = "") {
+	        qrBusy = Boolean(value);
+	        updateQrUi(statusText);
+	      }
+	
+	      function setQrSelectMode(value) {
+	        qrSelectMode = Boolean(value);
+	        updateQrUi();
+	        update();
+	      }
+	
+	      function safeQrFileName(plantId) {
+	        const id = sanitizeId(plantId) || "plant";
+	        return `qr-${id}.svg`;
+	      }
+	
+	      function localDateStamp() {
+	        const d = new Date();
+	        const y = d.getFullYear();
+	        const m = String(d.getMonth() + 1).padStart(2, "0");
+	        const day = String(d.getDate()).padStart(2, "0");
+	        return `${y}${m}${day}`;
+	      }
+	
+	      function downloadBlob(blob, filename) {
+	        const url = URL.createObjectURL(blob);
+	        const a = document.createElement("a");
+	        a.href = url;
+	        a.download = filename;
+	        document.body.appendChild(a);
+	        a.click();
+	        a.remove();
+	        setTimeout(() => URL.revokeObjectURL(url), 800);
+	      }
+	
+	      function makeQrSvg(text, cellSize = 8, margin = 4) {
+	        if (typeof window.qrcode !== "function") {
+	          throw new Error("qrcode-generator not loaded");
+	        }
+	        const qr = window.qrcode(0, "M");
+	        qr.addData(String(text || ""));
+	        qr.make();
+	        return qr.createSvgTag({ cellSize, margin, scalable: true });
+	      }
+	
+	      function csvEscape(value) {
+	        const v = String(value ?? "");
+	        return `"${v.replaceAll('"', '""')}"`;
+	      }
+	
+	      async function downloadQrZip(list, zipFileName) {
+	        if (qrBusy) return;
+	        if (!Array.isArray(list) || list.length === 0) {
+	          alert("ไม่มีรายการต้นไม้สำหรับสร้าง QR");
+	          return;
+	        }
+	        if (typeof window.qrcode !== "function") {
+	          alert("ยังโหลดระบบสร้าง QR ไม่สำเร็จ (ลองรีเฟรชหน้าเว็บ)");
+	          return;
+	        }
+	        if (!window.JSZip) {
+	          alert("ยังโหลดระบบ ZIP ไม่สำเร็จ (ลองรีเฟรชหน้าเว็บ)");
+	          return;
+	        }
+	
+	        setQrBusy(true, `กำลังสร้าง ZIP 0/${list.length}`);
+	        const zip = new window.JSZip();
+	        const folder = zip.folder("qr") || zip;
+	
+	        const manifestRows = [["id", "name", "link"]];
+	
+	        try {
+	          for (let i = 0; i < list.length; i++) {
+	            const p = list[i];
+	            const id = sanitizeId(p?.id) || `plant-${i + 1}`;
+	            const link = getPlantDeepLink(id);
+	            manifestRows.push([id, String(p?.name || ""), link]);
+	
+	            const svgText = makeQrSvg(link, 10, 4);
+	            folder.file(safeQrFileName(id), svgText);
+	
+	            setQrBusy(true, `กำลังสร้าง ZIP ${i + 1}/${list.length}`);
+	            await new Promise((r) => setTimeout(r, 0));
+	          }
+	
+	          const manifestCsv = manifestRows.map((row) => row.map(csvEscape).join(",")).join("\n");
+	          zip.file("manifest.csv", manifestCsv);
+	
+	          const blob = await zip.generateAsync({ type: "blob" });
+	          downloadBlob(blob, zipFileName);
+	        } catch (e) {
+	          console.error(e);
+	          const msg = e && e.message ? String(e.message) : "";
+	          alert(
+	            `สร้าง ZIP ไม่สำเร็จ${msg ? `: ${msg}` : ""}\n\nลอง: รีเฟรชหน้าเว็บ / ใช้โหมดเลือกแล้วดาวน์โหลดทีละบางต้น`,
+	          );
+	        } finally {
+	          setQrBusy(false);
+	        }
+	      }
+	
+	      async function downloadPlantQr(p) {
+	        if (qrBusy) return;
+	        const plantId = sanitizeId(p?.id);
+	        if (!plantId) {
+	          alert("ต้นไม้นี้ยังไม่มี ID สำหรับ QR");
+	          return;
+	        }
+	        try {
+	          setQrBusy(true, "กำลังสร้าง QR");
+	          const link = getPlantDeepLink(plantId);
+	          const svgText = makeQrSvg(link, 10, 4);
+	          const blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+	          downloadBlob(blob, safeQrFileName(plantId));
+	        } catch (e) {
+	          console.error(e);
+	          const msg = e && e.message ? String(e.message) : "";
+	          alert(`ดาวน์โหลด QR ไม่สำเร็จ${msg ? `: ${msg}` : ""}\n\nลองรีเฟรชหน้าเว็บแล้วทำใหม่อีกครั้ง`);
+	        } finally {
+	          setQrBusy(false);
+	        }
+	      }
+
+      function renderFilters() {
+        filterWrap.innerHTML = "";
+        const allBtn = document.createElement("button");
+        allBtn.textContent = "ทั้งหมด";
+        allBtn.className = `px-3 py-1 rounded-full border ${
+          activeTag === null ? "bg-purple-600 text-white" : "bg-slate-100"
+        }`;
+        allBtn.onclick = () => {
+          activeTag = null;
+          update();
+        };
+        filterWrap.appendChild(allBtn);
+        allTags.forEach((tag) => {
+          const meta = tagMeta[tag];
+          const btn = document.createElement("button");
+          btn.textContent = meta.label;
+          btn.className = `px-3 py-1 rounded-full border ${activeTag === tag ? meta.active : meta.chip}`;
+          btn.onclick = () => {
+            activeTag = activeTag === tag ? null : tag;
+            update();
+          };
+          filterWrap.appendChild(btn);
+        });
+      }
+
+	      function render(list) {
+	        grid.innerHTML = "";
+
+        if (!list.length) {
+          const empty = document.createElement("div");
+          empty.className = "col-span-full rounded-2xl bg-white p-6 text-center text-slate-500 shadow";
+          empty.textContent = "ไม่พบข้อมูล";
+          grid.appendChild(empty);
+          return;
+        }
+
+	        list.forEach((p) => {
+	          const plantId = sanitizeId(p?.id);
+	          const isSelected = plantId ? selectedPlantIds.has(plantId) : false;
+	
+	          const card = document.createElement("div");
+	          card.className = "card fade-in relative cursor-pointer overflow-hidden rounded-2xl bg-white shadow";
+	          if (qrSelectMode && isSelected) card.classList.add("ring-2", "ring-purple-500", "ring-offset-2");
+	          card.onclick = () => {
+	            if (qrSelectMode) {
+	              if (!plantId) return;
+	              if (selectedPlantIds.has(plantId)) selectedPlantIds.delete(plantId);
+	              else selectedPlantIds.add(plantId);
+	              updateQrUi();
+	              update();
+	              return;
+	            }
+	            openModal(p);
+	          };
+
+          const tags = Array.isArray(p.tags) ? p.tags : [];
+          const tagsHTML = tags
+            .filter(Boolean)
+            .map((t) => {
+              const meta = tagMeta[t] || { label: t, chip: "bg-slate-100 text-slate-700 border-slate-200" };
+              return `<span class="text-[11px] px-2 py-0.5 rounded-full border ${meta.chip}">${escapeHtml(
+                meta.label,
+              )}</span>`;
+            })
+            .join(" ");
+
+	          const thumbUrl = resolveThumbImageUrl(p.image);
+	          const cover =
+	            thumbUrl && !thumbUrl.includes("PUT")
+	              ? `<img src="${escapeHtml(thumbUrl)}" class="w-full h-36 object-cover" alt="${escapeHtml(p.name)}"/>`
+	              : `<div class="w-full h-36 bg-slate-100 flex items-center justify-center text-slate-400">ไม่มีรูป</div>`;
+
+	          card.innerHTML = `
+	            ${cover}
+	            <div class="p-4">
+	              <h3 class="font-bold text-purple-700">${escapeHtml(p.name)}</h3>
+	              <div class="flex flex-wrap gap-1 my-2">${tagsHTML}</div>
+	              <p class="text-sm text-slate-600">${escapeHtml(p.desc)}</p>
+	            </div>`;
+	
+	          const selectBadge = document.createElement("label");
+	          selectBadge.className =
+	            "absolute right-3 top-3 z-10 inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-slate-700 shadow ring-1 ring-slate-200";
+	          if (!qrSelectMode) selectBadge.classList.add("hidden");
+	          selectBadge.addEventListener("click", (e) => e.stopPropagation());
+	
+	          const checkbox = document.createElement("input");
+	          checkbox.type = "checkbox";
+	          checkbox.checked = isSelected;
+	          checkbox.className = "h-4 w-4 accent-purple-600";
+	          checkbox.addEventListener("click", (e) => e.stopPropagation());
+	          checkbox.addEventListener("change", () => {
+	            if (!plantId) return;
+	            if (checkbox.checked) selectedPlantIds.add(plantId);
+	            else selectedPlantIds.delete(plantId);
+	            updateQrUi();
+	            update();
+	          });
+	
+	          const labelText = document.createElement("span");
+	          labelText.textContent = "เลือก";
+	
+	          selectBadge.appendChild(checkbox);
+	          selectBadge.appendChild(labelText);
+	          card.appendChild(selectBadge);
+	          grid.appendChild(card);
+	        });
+	      }
+
+      function openModal(p) {
+        const modal = document.getElementById("modal");
+        const content = document.getElementById("modalContent");
+        modal.classList.remove("hidden");
+        if (p?.id) setUrlPlantId(p.id);
+
+        const safeVideoUrl = sanitizeUrl(p.video);
+        const video =
+          safeVideoUrl && !safeVideoUrl.includes("PUT")
+            ? `<iframe class="w-full h-full rounded-xl" src="${escapeHtml(safeVideoUrl)}" allowfullscreen></iframe>`
+            : `<div class="flex items-center justify-center h-full text-slate-400">ยังไม่มีวิดีโอ</div>`;
+
+	        const safeImageUrl = resolveFullImageUrl(p.image);
+	        const img =
+	          safeImageUrl && !safeImageUrl.includes("PUT")
+            ? `<img src="${escapeHtml(
+                safeImageUrl,
+              )}" class="rounded-xl w-full h-56 md:h-64 object-cover" alt="${escapeHtml(p.name)}"/>`
+            : `<div class="h-56 md:h-64 bg-slate-100 rounded-xl flex items-center justify-center text-slate-400">ไม่มีรูป</div>`;
+
+        content.innerHTML = `
+          <div class="bg-gradient-to-r from-violet-700 via-purple-700 to-fuchsia-600 text-white p-4">
+            <h2 class="text-xl md:text-2xl font-bold">${escapeHtml(p.name)}</h2>
+            <p class="text-white/80 italic text-sm">${escapeHtml(p.sci)}</p>
+          </div>
+
+          <div class="flex-1 overflow-y-auto p-4">
+            <div class="grid md:grid-cols-2 gap-4 mb-4">
+              ${img}
+              <div class="space-y-2 text-sm">
+                <div><b>ชื่อสามัญ:</b> ${escapeHtml(p.common)}</div>
+                <div><b>วงศ์:</b> ${escapeHtml(p.family)}</div>
+                <div class="bg-slate-50 p-3 rounded-lg"><b>ลักษณะเด่น:</b><br>${escapeHtml(p.highlight).replaceAll(
+                  "\n",
+                  "<br>",
+                )}</div>
+              </div>
+            </div>
+
+            <div class="sticky top-0 bg-white py-2">
+              <div class="flex flex-wrap gap-2" id="plantTabs">
+                <button class="tabBtn px-3 py-2 rounded-lg bg-purple-600 text-white text-sm" data-tab="video">
+                  ภาษามือ
+                </button>
+                <button class="tabBtn px-3 py-2 rounded-lg bg-slate-100 text-sm" data-tab="general">
+                  ลักษณะทั่วไป
+                </button>
+                <button class="tabBtn px-3 py-2 rounded-lg bg-slate-100 text-sm" data-tab="distribution">
+                  การกระจายพันธุ์
+                </button>
+                <button class="tabBtn px-3 py-2 rounded-lg bg-slate-100 text-sm" data-tab="benefit">
+                  ประโยชน์
+                </button>
+                <button class="tabBtn px-3 py-2 rounded-lg bg-slate-100 text-sm" data-tab="reference">
+                  เอกสารอ้างอิง
+                </button>
+                <button class="tabBtn px-3 py-2 rounded-lg bg-slate-100 text-sm" data-tab="qr">
+                  QR
+                </button>
+              </div>
+            </div>
+
+            <div id="tabContent" class="mt-3"></div>
+          </div>
+        `;
+
+        const tabContent = document.getElementById("tabContent");
+        const tabs = document.querySelectorAll(".tabBtn");
+
+        const renderTab = (name) => {
+          if (name === "video") {
+            tabContent.innerHTML = `
+              <div class="font-semibold mb-2 text-lg">วิดีโอภาษามือ</div>
+              <div class="w-full bg-black rounded-2xl overflow-hidden shadow-lg">${video}</div>
+              <p class="text-xs text-slate-400 mt-2">ใช้ลิงก์ YouTube embed (เช่น /embed/xxxx) เพื่อให้เต็มจอสวยที่สุด</p>`;
+            return;
+          }
+          if (name === "general") {
+            tabContent.innerHTML = `
+              <div class="bg-slate-50 p-4 rounded-xl text-sm">
+                <b>คำอธิบาย:</b><br>${escapeHtml(p.desc || "-").replaceAll("\n", "<br>")}
+              </div>`;
+            return;
+          }
+          if (name === "distribution") {
+            tabContent.innerHTML = `
+              <div class="grid md:grid-cols-2 gap-3 text-sm">
+                <div class="bg-blue-50 p-3 rounded-xl"><b>ถิ่นกำเนิด</b><br>พบในเขตร้อนของเอเชีย</div>
+                <div class="bg-purple-50 p-3 rounded-xl"><b>การปลูกในไทย</b><br>พบได้ทั่วไปในโรงเรียนและชุมชน</div>
+              </div>`;
+            return;
+          }
+          if (name === "benefit") {
+            tabContent.innerHTML = `
+              <div class="bg-purple-50 p-3 rounded-xl text-sm">
+                ใช้ประโยชน์ด้านภูมิทัศน์ การเรียนรู้ และการอนุรักษ์พรรณไม้ในโรงเรียน
+              </div>`;
+            return;
+          }
+          if (name === "reference") {
+            tabContent.innerHTML = `
+              <div class="bg-white border border-purple-200 p-4 rounded-xl text-sm space-y-2">
+                <div class="font-semibold text-purple-700">แหล่งอ้างอิง</div>
+                <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                  <li>กรมอุทยานแห่งชาติ สัตว์ป่า และพันธุ์พืช</li>
+                  <li>Flora of Thailand Database</li>
+                  <li>สวนพฤกษศาสตร์โรงเรียน (สสวท.)</li>
+                  <li>ฐานข้อมูลพรรณไม้ในประเทศไทย (Thai Plant Database)</li>
+                </ul>
+                <p class="text-xs text-slate-400">* ผู้ดูแลสามารถแก้ไขรายการอ้างอิงในระบบ Admin ได้ในอนาคต</p>
+              </div>`;
+            return;
+          }
+          if (name === "qr") {
+            const shareUrl = getPlantDeepLink(p.id);
+            const qrUrl = getQrImageUrl(shareUrl, 360);
+            tabContent.innerHTML = `
+              <div class="grid gap-4 md:grid-cols-2">
+                <div class="rounded-2xl bg-white p-4 shadow">
+                  <div class="text-sm font-semibold mb-3">สแกนเพื่อเปิดข้อมูลต้นไม้นี้</div>
+                  <div class="flex justify-center">
+                    <img
+                      src="${escapeHtml(qrUrl)}"
+                      alt="QR สำหรับ ${escapeHtml(p.name)}"
+                      class="w-64 h-64 bg-white rounded-xl"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div class="mt-3 text-xs text-slate-500 text-center">
+                    ${escapeHtml(p.name)} • <span class="font-semibold">ID:</span> <code>${escapeHtml(p.id)}</code>
+                  </div>
+                </div>
+
+                <div class="rounded-2xl bg-white p-4 shadow space-y-3">
+                  <div class="text-sm font-semibold">ลิงก์หน้านี้</div>
+                  <input
+                    id="plantShareLink"
+                    class="w-full rounded-xl border border-slate-200 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300"
+                    readonly
+                    value="${escapeHtml(shareUrl)}"
+                  />
+	                  <div class="flex flex-wrap gap-2">
+	                    <button
+	                      id="copyPlantLink"
+	                      class="rounded-xl bg-purple-600 px-4 py-2 text-sm font-semibold text-white hover:bg-purple-700"
+	                      type="button"
+	                    >
+	                      คัดลอกลิงก์
+	                    </button>
+	                    <button
+	                      id="downloadPlantQrBtn"
+	                      class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+	                      type="button"
+	                    >
+	                      ดาวน์โหลด QR
+	                    </button>
+	                    <a
+	                      class="rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-200"
+	                      href="${escapeHtml(shareUrl)}"
+	                      target="_blank"
+                      rel="noreferrer"
+                      >เปิดลิงก์</a
+                    >
+                    <a
+                      class="rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-200"
+                      href="${escapeHtml(qrUrl)}"
+                      target="_blank"
+                      rel="noreferrer"
+                      >เปิดรูป QR</a
+                    >
+                  </div>
+
+                  <div class="rounded-xl bg-slate-50 p-3 text-xs text-slate-600">
+                    <div class="font-semibold text-slate-800 mb-1">แนะนำ</div>
+                    <ul class="list-disc pl-5 space-y-1">
+                      <li>ถ้าจะพิมพ์ QR ติดที่ต้นไม้: ให้ “กำหนด ID” ในระบบ Admin แล้วอย่าเปลี่ยนภายหลัง</li>
+                      <li>ถ้า QR สแกนแล้วไม่เปิด: ให้เปิดลิงก์ด้วยเบราว์เซอร์ และตรวจสอบอินเทอร์เน็ต</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            `;
+
+            const linkInput = document.getElementById("plantShareLink");
+            if (linkInput) {
+              linkInput.addEventListener("click", () => linkInput.select());
+            }
+	            const copyBtn = document.getElementById("copyPlantLink");
+	            if (copyBtn) copyBtn.onclick = () => copyText(shareUrl);
+	
+	            const downloadQrBtn = document.getElementById("downloadPlantQrBtn");
+	            if (downloadQrBtn) downloadQrBtn.onclick = () => downloadPlantQr(p);
+
+	            return;
+	          }
+	        };
+
+        tabs.forEach((btn) => {
+          btn.onclick = () => {
+            tabs.forEach((b) => b.classList.remove("bg-purple-600", "text-white"));
+            tabs.forEach((b) => b.classList.add("bg-slate-100"));
+            btn.classList.add("bg-purple-600", "text-white");
+            btn.classList.remove("bg-slate-100");
+            renderTab(btn.dataset.tab);
+          };
+        });
+
+        renderTab("video");
+      }
+
+      function closeModal() {
+        document.getElementById("modal").classList.add("hidden");
+        setUrlPlantId("");
+      }
+      function backdropClose(e) {
+        if (e.target.id === "modal") closeModal();
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+      });
+
+      function applyFilters() {
+        const q = search.value.toLowerCase().trim();
+        let list = plants;
+        if (q) {
+          list = list.filter((p) => `${p.name} ${p.sci} ${p.common}`.toLowerCase().includes(q));
+        }
+        if (activeTag) list = list.filter((p) => (p.tags || []).includes(activeTag));
+        return list;
+      }
+      function update() {
+        renderFilters();
+        render(applyFilters());
+      }
+      search.addEventListener("input", update);
+
+      // ===== ADMIN =====
+      const adminBtn = document.getElementById("adminBtn");
+      const panel = document.getElementById("adminPanel");
+      adminBtn.onclick = () => {
+        if (!adminAuth) {
+          document.getElementById("loginModal").classList.remove("hidden");
+        } else toggleAdmin();
+      };
+      function toggleAdmin() {
+        panel.classList.toggle("hidden");
+        if (!panel.classList.contains("hidden")) populateAdminList();
+      }
+      function loginAdmin() {
+        const val = document.getElementById("adminPass").value;
+        if (val === "Sotkan-Tree") {
+          adminAuth = true;
+          forceCloseLogin();
+          toggleAdmin();
+        } else {
+          document.getElementById("loginErr").classList.remove("hidden");
+        }
+      }
+
+      function forceCloseLogin() {
+        document.getElementById("loginModal").classList.add("hidden");
+        document.getElementById("adminPass").value = "";
+        document.getElementById("loginErr").classList.add("hidden");
+      }
+      function closeLogin(e) {
+        if (e.target.id === "loginModal") forceCloseLogin();
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") forceCloseLogin();
+      });
+
+      // ===== EDIT / SAVE =====
+      let editIndex = null;
+      function populateAdminList() {
+        const select = document.getElementById("plantSelect");
+        select.innerHTML = '<option value="">-- เพิ่มใหม่ --</option>';
+        plants.forEach((p, i) => {
+          const opt = document.createElement("option");
+          opt.value = String(i);
+          opt.textContent = p.name ? `${p.name}${p.id ? ` (${p.id})` : ""}` : `รายการที่ ${i + 1}`;
+          select.appendChild(opt);
+        });
+      }
+      function loadSelectedPlant() {
+        const val = document.getElementById("plantSelect").value;
+        if (val === "") {
+          editIndex = null;
+          clearForm();
+          return;
+        }
+        const p = plants[Number(val)];
+        editIndex = Number(val);
+        document.getElementById("a_id").value = p.id || "";
+        document.getElementById("a_name").value = p.name || "";
+        document.getElementById("a_sci").value = p.sci || "";
+        document.getElementById("a_common").value = p.common || "";
+        document.getElementById("a_family").value = p.family || "";
+        document.getElementById("a_desc").value = p.desc || "";
+        document.getElementById("a_high").value = p.highlight || "";
+        document.getElementById("a_tags").value = (p.tags || []).join(",");
+        document.getElementById("a_img").value = p.image || "";
+        document.getElementById("a_vid").value = p.video || "";
+      }
+      function clearForm() {
+        ["a_id", "a_name", "a_sci", "a_common", "a_family", "a_desc", "a_high", "a_tags", "a_img", "a_vid"].forEach(
+          (id) => (document.getElementById(id).value = ""),
+        );
+      }
+      function saveAdmin() {
+        const existingId = editIndex !== null ? plants?.[editIndex]?.id || "" : "";
+        const inputId = document.getElementById("a_id").value;
+
+        const item = normalizePlant({
+          id: inputId || existingId,
+          name: document.getElementById("a_name").value,
+          sci: document.getElementById("a_sci").value,
+          common: document.getElementById("a_common").value,
+          family: document.getElementById("a_family").value,
+          desc: document.getElementById("a_desc").value,
+          highlight: document.getElementById("a_high").value,
+          tags: document.getElementById("a_tags").value,
+          image: document.getElementById("a_img").value,
+          video: document.getElementById("a_vid").value,
+        });
+
+        if (!item.name) {
+          alert("กรุณากรอกชื่อไทย");
+          return;
+        }
+
+        if (existingId && item.id !== existingId) {
+          const ok = confirm("คุณกำลังเปลี่ยน ID (QR) ของต้นไม้นี้\nหมายเหตุ: QR เก่าอาจสแกนแล้วไม่เจอ\n\nต้องการเปลี่ยนจริงหรือไม่?");
+          if (!ok) return;
+        }
+
+        if (editIndex !== null) plants[editIndex] = item;
+        else plants.push(item);
+
+        ensureUniquePlantIds(plants);
+        savePlants(plants);
+        editIndex = null;
+        clearForm();
+        document.getElementById("plantSelect").value = "";
+        toggleAdmin();
+        update();
+      }
+
+      function exportPlants() {
+        try {
+          const blob = new Blob([JSON.stringify(plants, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "plants.json";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+        } catch {
+          alert("Export ไม่สำเร็จ");
+        }
+      }
+
+      function triggerImport() {
+        document.getElementById("importFile").click();
+      }
+
+	      async function importPlants(e) {
+	        const file = e.target.files?.[0];
+	        e.target.value = "";
+	        if (!file) return;
+	        try {
+	          const text = await file.text();
+	          const parsed = JSON.parse(text);
+	          if (!Array.isArray(parsed)) throw new Error("Invalid JSON");
+	          plants = parsed.map(normalizePlant);
+	          ensureUniquePlantIds(plants);
+	          setStoredBaseVersion(BASE_DATA_VERSION);
+	          savePlants(plants);
+	          update();
+	          populateAdminList();
+	          alert("นำเข้าเรียบร้อย");
+	        } catch {
+	          alert("ไฟล์ไม่ถูกต้อง");
+	        }
+	      }
+
+	      function resetPlants() {
+	        if (!confirm("รีเซ็ตข้อมูลทั้งหมดกลับเป็นค่าเริ่มต้น? (มีผลเฉพาะเครื่องนี้)")) return;
+	        plants = clonePlants(basePlants).map(normalizePlant);
+	        ensureUniquePlantIds(plants);
+	        setStoredBaseVersion(BASE_DATA_VERSION);
+	        savePlants(plants);
+	        update();
+	        populateAdminList();
+	        editIndex = null;
+        clearForm();
+        document.getElementById("plantSelect").value = "";
+      }
+
+      // ===== FEEDBACK (Google Sheet) =====
+      const SHEET_API = "PUT_GOOGLE_SCRIPT_URL_HERE"; // ใส่ Web App URL
+
+      async function submitFeedback(e) {
+        e.preventDefault();
+        const email = document.getElementById("fbEmail").value;
+        const message = document.getElementById("fbMsg").value;
+        if (!SHEET_API.includes("http")) {
+          alert("ยังไม่ได้ตั้งค่า Google Script URL");
+          return;
+        }
+        try {
+          await fetch(SHEET_API, {
+            method: "POST",
+            body: JSON.stringify({ email, message, source: "plant-web", time: new Date().toISOString() }),
+            headers: { "Content-Type": "application/json" },
+          });
+          alert("ส่งข้อเสนอแนะแล้ว ขอบคุณครับ");
+          forceCloseFeedback();
+          document.getElementById("fbEmail").value = "";
+          document.getElementById("fbMsg").value = "";
+        } catch {
+          alert("ส่งไม่สำเร็จ ตรวจสอบอินเทอร์เน็ต");
+        }
+      }
+
+      // ===== FEEDBACK =====
+      function openFeedback() {
+        document.getElementById("feedbackModal").classList.remove("hidden");
+      }
+      function forceCloseFeedback() {
+        document.getElementById("feedbackModal").classList.add("hidden");
+      }
+      function closeFeedback(e) {
+        if (e.target.id === "feedbackModal") forceCloseFeedback();
+      }
+	      document.addEventListener("keydown", (e) => {
+	        if (e.key === "Escape") forceCloseFeedback();
+	      });
+
+	      // ===== QR BUTTONS =====
+	      if (downloadAllQrBtn) {
+	        downloadAllQrBtn.onclick = () => downloadQrZip(plants, `qr-plants-${localDateStamp()}.zip`);
+	      }
+	      if (toggleSelectModeBtn) {
+	        toggleSelectModeBtn.onclick = () => setQrSelectMode(!qrSelectMode);
+	      }
+	      if (selectAllVisibleBtn) {
+	        selectAllVisibleBtn.onclick = () => {
+	          applyFilters().forEach((p) => {
+	            const id = sanitizeId(p?.id);
+	            if (id) selectedPlantIds.add(id);
+	          });
+	          updateQrUi();
+	          update();
+	        };
+	      }
+	      if (clearSelectedBtn) {
+	        clearSelectedBtn.onclick = () => {
+	          selectedPlantIds.clear();
+	          updateQrUi();
+	          update();
+	        };
+	      }
+	      if (downloadSelectedQrBtn) {
+	        downloadSelectedQrBtn.onclick = () => {
+	          const selected = plants.filter((p) => selectedPlantIds.has(sanitizeId(p?.id)));
+	          downloadQrZip(selected, `qr-plants-selected-${localDateStamp()}.zip`);
+	        };
+	      }
+
+	      // init
+	      renderFilters();
+	      render(applyFilters());
+	      updateQrUi();
+
+	      const initialPlantId = getUrlPlantId();
+	      if (initialPlantId) {
+	        const found = plants.find((p) => p.id === initialPlantId);
+        if (found) openModal(found);
+      }
+    </script>
+  </body>
+</html>

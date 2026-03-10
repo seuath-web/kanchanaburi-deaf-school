@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>โรงเรียนโสตศึกษาจังหวัดกาญจนบุรี</title>
+    <meta
+      name="description"
+      content="SMART SCHOOL DIGITAL PLATFORM — แพลตฟอร์มดิจิทัลของโรงเรียนโสตศึกษาจังหวัดกาญจนบุรี"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Sarabun", sans-serif;
+        background: #f4f4f4;
+      }
+    </style>
+  </head>
+
+  <body class="text-slate-900">
+    <a
+      href="#content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:shadow"
+      >ข้ามไปยังเนื้อหา</a
+    >
+
+    <!-- HEADER -->
+    <header class="bg-purple-800 text-white shadow">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 p-4">
+        <a href="/" class="flex items-center gap-3">
+          <img
+            src="https://img5.pic.in.th/file/secure-sv1/2-26c766df69c6cce5.png"
+            class="h-12 w-12 object-contain"
+            alt="ตราสัญลักษณ์โรงเรียน"
+            decoding="async"
+          />
+          <div class="leading-tight">
+            <div class="text-base font-bold md:text-lg">โรงเรียนโสตศึกษาจังหวัดกาญจนบุรี</div>
+            <div class="text-xs text-white/80">SMART SCHOOL DIGITAL PLATFORM</div>
+          </div>
+        </a>
+
+        <nav class="hidden items-center gap-6 font-medium md:flex" aria-label="เมนูหลัก">
+          <a class="hover:text-yellow-200" href="/">หน้าแรก</a>
+          <a class="hover:text-yellow-200" href="/about/">เกี่ยวกับโรงเรียน</a>
+          <a class="hover:text-yellow-200" href="/media/">สื่อการเรียนรู้</a>
+          <a class="hover:text-yellow-200" href="/plants/">สวนพฤกษศาสตร์</a>
+          <a class="hover:text-yellow-200" href="/learning/">แหล่งเรียนรู้</a>
+          <a class="hover:text-yellow-200" href="/research/">งานวิจัย</a>
+          <a class="hover:text-yellow-200" href="/contact/">ติดต่อ</a>
+        </nav>
+
+        <button
+          id="menuBtn"
+          type="button"
+          class="inline-flex items-center rounded-xl bg-white/10 px-3 py-2 text-sm font-semibold ring-1 ring-white/20 hover:bg-white/15 md:hidden"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <span class="sr-only">เปิดเมนู</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <path
+              fill-rule="evenodd"
+              d="M3 5h14a1 1 0 0 1 0 2H3a1 1 0 1 1 0-2zm0 6h14a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2zm0 6h14a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobileNav" class="hidden border-t border-white/15 bg-purple-900/40 md:hidden">
+        <nav class="mx-auto grid max-w-7xl gap-1 px-4 py-3 font-medium" aria-label="เมนูมือถือ">
+          <a class="rounded-lg px-3 py-2 hover:bg-white/10" href="/">หน้าแรก</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-white/10" href="/about/">เกี่ยวกับโรงเรียน</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-white/10" href="/media/">สื่อการเรียนรู้</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-white/10" href="/plants/">สวนพฤกษศาสตร์</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-white/10" href="/learning/">แหล่งเรียนรู้</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-white/10" href="/research/">งานวิจัย</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-white/10" href="/contact/">ติดต่อ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="content">
+      <!-- HERO -->
+      <section class="relative">
+        <img
+          src="https://img2.pic.in.th/_20260307_005033_0000.png"
+          class="h-[60vh] w-full object-cover object-top md:h-[75vh]"
+          alt="ภาพบรรยากาศโรงเรียน"
+          decoding="async"
+          fetchpriority="high"
+        />
+
+        <div class="absolute inset-0 bg-black/30"></div>
+
+        <div class="absolute inset-0 flex items-center justify-center px-6">
+          <div class="max-w-3xl text-center">
+            <h1
+              class="mb-3 text-4xl font-bold drop-shadow-lg md:text-6xl bg-gradient-to-r from-yellow-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent"
+            >
+              โรงเรียนโสตศึกษาจังหวัดกาญจนบุรี
+            </h1>
+
+            <p class="mb-2 text-lg font-semibold text-blue-200 drop-shadow-md md:text-2xl">
+              Kanchanaburi School for the Deaf
+            </p>
+
+            <p class="text-sm text-yellow-200 drop-shadow-md md:text-xl">
+              พัฒนาศักยภาพ สู่สังคมแห่งความเท่าเทียม บนพื้นฐานพอเพียง
+            </p>
+
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+              <a
+                href="#news"
+                class="rounded-full bg-yellow-400 px-8 py-3 text-base font-semibold text-black shadow-xl transition hover:scale-[1.03] hover:bg-yellow-300 focus:outline-none focus:ring-2 focus:ring-yellow-200 md:px-10 md:py-4 md:text-lg"
+              >
+                📢 ข่าวประชาสัมพันธ์
+              </a>
+
+              <a
+                href="/contact/"
+                class="rounded-full bg-white px-8 py-3 text-base font-semibold text-purple-800 shadow-xl transition hover:scale-[1.03] hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-white/70 md:px-10 md:py-4 md:text-lg"
+              >
+                📞 ติดต่อโรงเรียน
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ระบบโรงเรียน -->
+      <section id="systems" class="mx-auto max-w-7xl p-6 md:p-10">
+        <h2 class="mb-8 text-2xl font-bold">ระบบสารสนเทศของโรงเรียน</h2>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <a
+            href="/media/"
+            class="rounded-xl bg-white p-6 shadow transition hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-purple-300"
+          >
+            <h3 class="mb-2 text-xl font-bold">📚 ระบบสื่อการเรียนรู้</h3>
+            <p class="text-slate-500">จัดการทะเบียนสื่อการเรียนรู้</p>
+          </a>
+
+          <a
+            href="/plants/"
+            class="rounded-xl bg-white p-6 shadow transition hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-purple-300"
+          >
+            <h3 class="mb-2 text-xl font-bold">🌳 สวนพฤกษศาสตร์โรงเรียน</h3>
+            <p class="text-slate-500">สารานุกรมพันธุ์ไม้ในโรงเรียน</p>
+          </a>
+
+          <a
+            href="/learning/"
+            class="rounded-xl bg-white p-6 shadow transition hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-purple-300"
+          >
+            <h3 class="mb-2 text-xl font-bold">🏫 แหล่งเรียนรู้</h3>
+            <p class="text-slate-500">แหล่งเรียนรู้ภายในโรงเรียน</p>
+          </a>
+
+          <a
+            href="/library/"
+            class="rounded-xl bg-white p-6 shadow transition hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-purple-300"
+          >
+            <h3 class="mb-2 text-xl font-bold">📖 ห้องสมุดดิจิทัล</h3>
+            <p class="text-slate-500">คลังหนังสือและความรู้</p>
+          </a>
+
+          <a
+            href="/research/"
+            class="rounded-xl bg-white p-6 shadow transition hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-purple-300"
+          >
+            <h3 class="mb-2 text-xl font-bold">📊 งานวิจัยครู</h3>
+            <p class="text-slate-500">งานวิจัยและนวัตกรรมครู</p>
+          </a>
+
+          <a
+            href="/sis/"
+            class="rounded-xl bg-white p-6 shadow transition hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-purple-300"
+          >
+            <h3 class="mb-2 text-xl font-bold">💻 ระบบสารสนเทศโรงเรียน</h3>
+            <p class="text-slate-500">ระบบบริหารจัดการข้อมูล</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- ข่าว -->
+      <section id="news" class="bg-white p-6 md:p-10">
+        <div class="mx-auto max-w-7xl">
+          <div class="mb-8 flex flex-wrap items-center justify-between gap-3">
+            <h2 class="text-2xl font-bold">ข่าวประชาสัมพันธ์</h2>
+            <a
+              href="/news/"
+              class="rounded-full bg-purple-700 px-5 py-2 text-sm font-semibold text-white shadow hover:bg-purple-600 focus:outline-none focus:ring-2 focus:ring-purple-300"
+            >
+              ดูข่าวทั้งหมด
+            </a>
+          </div>
+
+          <div class="grid gap-6 lg:grid-cols-2">
+            <section class="rounded-2xl bg-slate-100 p-4 shadow">
+              <div class="mb-3 flex items-center justify-between gap-3">
+                <h3 class="text-lg font-bold">โพสต์แนะนำ</h3>
+                <a
+                  class="text-sm font-semibold text-purple-700 hover:underline"
+                  href="https://www.facebook.com/sotkanschool/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  เปิดเพจ
+                </a>
+              </div>
+
+              <!-- เปลี่ยนโพสต์แนะนำ: แก้ลิงก์ใน data-href เป็น URL โพสต์ -->
+              <div
+                id="fbFeatured"
+                class="flex justify-center"
+                data-href="https://www.facebook.com/sotkanschool/posts/pfbid0kycK4b2qPPxszK6b5tQRvNM4KBA9YTwwgrUDEjo9F3mBPKs9RCFT9F7hwg76h4rl"
+                data-width="500"
+                data-height="650"
+                data-show-text="true"
+              >
+                <a class="rounded-xl bg-white px-4 py-3 text-sm font-semibold text-purple-700 shadow" href="/news/"
+                  >ดูโพสต์แนะนำ</a
+                >
+              </div>
+            </section>
+
+            <section class="rounded-2xl bg-slate-100 p-4 shadow">
+              <div class="mb-3 flex items-center justify-between gap-3">
+                <h3 class="text-lg font-bold">โพสต์ล่าสุด (อัตโนมัติ)</h3>
+                <a class="text-sm font-semibold text-purple-700 hover:underline" href="/news/">ดูเพิ่ม</a>
+              </div>
+
+              <div
+                id="fbTimeline"
+                class="flex justify-center"
+                data-href="https://www.facebook.com/sotkanschool/"
+                data-width="500"
+                data-height="900"
+                data-small-header="true"
+                data-hide-cover="true"
+                data-show-facepile="false"
+              >
+                <a class="rounded-xl bg-white px-4 py-3 text-sm font-semibold text-purple-700 shadow" href="/news/"
+                  >ดูโพสต์ล่าสุด</a
+                >
+              </div>
+
+              <p class="mt-3 text-xs text-slate-500">
+                หมายเหตุ: Facebook จำกัดความกว้าง 500px และจำนวนโพสต์ขึ้นกับความสูงของกล่อง
+              </p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIDEO -->
+      <section id="video" class="mx-auto max-w-7xl p-6 md:p-10">
+        <h2 class="mb-6 text-2xl font-bold">วิดีโอแนะนำโรงเรียน</h2>
+        <div class="aspect-video overflow-hidden rounded-2xl bg-black shadow">
+          <iframe
+            width="100%"
+            height="100%"
+            src="https://www.youtube.com/embed/jh6OCe_lnIA"
+            title="วิดีโอแนะนำโรงเรียน"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+
+      <!-- สถิติ -->
+      <section class="bg-purple-800 text-white">
+        <div class="mx-auto grid max-w-7xl gap-6 p-8 text-center md:grid-cols-4 md:p-10">
+          <div class="rounded-2xl bg-white/10 p-5">
+            <div class="text-3xl font-bold">500</div>
+            <div class="text-sm text-white/90">นักเรียน</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-5">
+            <div class="text-3xl font-bold">60</div>
+            <div class="text-sm text-white/90">ครูและบุคลากร</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-5">
+            <div class="text-3xl font-bold">200</div>
+            <div class="text-sm text-white/90">สื่อการเรียนรู้</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-5">
+            <div class="text-3xl font-bold">50</div>
+            <div class="text-sm text-white/90">พันธุ์ไม้ในโรงเรียน</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 p-6 text-center text-white">
+      <p class="font-semibold">โรงเรียนโสตศึกษาจังหวัดกาญจนบุรี</p>
+      <p class="text-sm text-white/80">SMART SCHOOL DIGITAL PLATFORM</p>
+      <p class="mt-2 text-xs text-white/60">เว็บไซต์พัฒนาโดย ธนชัย นพวัฒน์</p>
+    </footer>
+
+    <script src="/assets/site.js" defer></script>
+    <script src="/assets/facebook-feed.js" defer></script>
+  </body>
+</html>

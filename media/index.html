@@ -1,0 +1,1505 @@
+<!doctype html>
+<html lang="th" class="h-full scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>สื่อการเรียนรู้ — โรงเรียนโสตศึกษาจังหวัดกาญจนบุรี</title>
+    <meta name="description" content="สื่อการเรียนรู้ของโรงเรียนโสตศึกษาจังหวัดกาญจนบุรี" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        font-family: "Sarabun", sans-serif;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      .card-hover {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .card-hover:hover {
+        transform: translateY(-4px);
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.3;
+        animation: blob 8s infinite;
+      }
+      @keyframes blob {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        33% {
+          transform: translate(20px, -30px) scale(1.1);
+        }
+        66% {
+          transform: translate(-15px, 15px) scale(0.9);
+        }
+      }
+
+      .category-card {
+        position: relative;
+        overflow: hidden;
+      }
+      .category-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+      }
+
+      .media-item {
+        transition: all 0.2s ease;
+      }
+      .media-item:hover {
+        background: #f8fafc;
+      }
+
+      .tab-btn {
+        position: relative;
+      }
+      .tab-btn.active::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: #7c3aed;
+        border-radius: 2px;
+      }
+
+      .sign-badge {
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.7;
+        }
+      }
+
+      .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+
+  <body class="h-full overflow-auto bg-gradient-to-br from-slate-50 via-purple-50/30 to-slate-50 text-slate-900">
+    <!-- Decorative blobs -->
+    <div class="blob pointer-events-none fixed top-20 -left-32 h-64 w-64 bg-purple-400"></div>
+    <div
+      class="blob pointer-events-none fixed top-1/2 -right-24 h-48 w-48 bg-pink-400"
+      style="animation-delay: 2s"
+    ></div>
+    <div
+      class="blob pointer-events-none fixed bottom-20 left-1/4 h-56 w-56 bg-indigo-400"
+      style="animation-delay: 4s"
+    ></div>
+
+    <!-- Header -->
+    <header class="relative z-10 bg-gradient-to-r from-purple-800 via-purple-700 to-indigo-800 text-white shadow-lg">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 p-4">
+        <a href="/" class="group flex items-center gap-3">
+          <div class="relative">
+            <img
+              src="https://img5.pic.in.th/file/secure-sv1/2-26c766df69c6cce5.png"
+              class="h-12 w-12 object-contain drop-shadow-lg"
+              alt="ตราสัญลักษณ์โรงเรียน"
+              loading="lazy"
+              decoding="async"
+            />
+            <div
+              class="absolute -inset-1 rounded-full bg-white/20 blur opacity-0 transition-opacity group-hover:opacity-100"
+              aria-hidden="true"
+            ></div>
+          </div>
+          <div class="leading-tight">
+            <div class="text-base font-bold md:text-lg">โรงเรียนโสตศึกษาจังหวัดกาญจนบุรี</div>
+            <div class="text-xs text-purple-200">SMART SCHOOL DIGITAL PLATFORM</div>
+          </div>
+        </a>
+
+        <nav class="hidden items-center gap-1 font-medium lg:flex" aria-label="เมนูหลัก">
+          <a class="rounded-lg px-4 py-2 transition-colors hover:bg-white/10" href="/">หน้าแรก</a>
+          <a class="rounded-lg px-4 py-2 transition-colors hover:bg-white/10" href="/about/">เกี่ยวกับโรงเรียน</a>
+          <a class="rounded-lg bg-white/15 px-4 py-2 font-semibold text-yellow-200" href="/media/" aria-current="page"
+            >สื่อการเรียนรู้</a
+          >
+          <a class="rounded-lg px-4 py-2 transition-colors hover:bg-white/10" href="/plants/">สวนพฤกษศาสตร์</a>
+          <a class="rounded-lg px-4 py-2 transition-colors hover:bg-white/10" href="/learning/">แหล่งเรียนรู้</a>
+          <a class="rounded-lg px-4 py-2 transition-colors hover:bg-white/10" href="/research/">งานวิจัย</a>
+          <a class="rounded-lg px-4 py-2 transition-colors hover:bg-white/10" href="/contact/">ติดต่อ</a>
+        </nav>
+
+        <button
+          id="menuBtn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold ring-1 ring-white/20 transition-colors hover:bg-white/20 lg:hidden"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <i data-lucide="menu" class="h-5 w-5"></i>
+          <span class="sr-only">เปิดเมนู</span>
+        </button>
+      </div>
+
+      <div id="mobileNav" class="hidden border-t border-white/15 bg-purple-900/60 backdrop-blur-sm lg:hidden">
+        <nav class="mx-auto grid max-w-7xl gap-1 px-4 py-3 font-medium" aria-label="เมนูมือถือ">
+          <a class="flex items-center gap-3 rounded-lg px-4 py-3 transition-colors hover:bg-white/10" href="/"
+            ><i data-lucide="home" class="h-5 w-5"></i>หน้าแรก</a
+          >
+          <a
+            class="flex items-center gap-3 rounded-lg px-4 py-3 transition-colors hover:bg-white/10"
+            href="/about/"
+            ><i data-lucide="school" class="h-5 w-5"></i>เกี่ยวกับโรงเรียน</a
+          >
+          <a class="flex items-center gap-3 rounded-lg bg-white/15 px-4 py-3 text-yellow-200" href="/media/"
+            ><i data-lucide="play-circle" class="h-5 w-5"></i>สื่อการเรียนรู้</a
+          >
+          <a
+            class="flex items-center gap-3 rounded-lg px-4 py-3 transition-colors hover:bg-white/10"
+            href="/plants/"
+            ><i data-lucide="flower-2" class="h-5 w-5"></i>สวนพฤกษศาสตร์</a
+          >
+          <a
+            class="flex items-center gap-3 rounded-lg px-4 py-3 transition-colors hover:bg-white/10"
+            href="/learning/"
+            ><i data-lucide="book-open" class="h-5 w-5"></i>แหล่งเรียนรู้</a
+          >
+          <a
+            class="flex items-center gap-3 rounded-lg px-4 py-3 transition-colors hover:bg-white/10"
+            href="/research/"
+            ><i data-lucide="flask-conical" class="h-5 w-5"></i>งานวิจัย</a
+          >
+          <a
+            class="flex items-center gap-3 rounded-lg px-4 py-3 transition-colors hover:bg-white/10"
+            href="/contact/"
+            ><i data-lucide="phone" class="h-5 w-5"></i>ติดต่อ</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="relative z-10 mx-auto max-w-7xl px-4 py-8">
+      <!-- Hero Section -->
+      <section class="mb-10">
+        <div
+          class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-800 p-8 text-white md:p-12"
+        >
+          <div class="absolute inset-0 opacity-10" aria-hidden="true">
+            <svg class="h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <defs>
+                <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                  <path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" stroke-width="0.5" />
+                </pattern>
+              </defs>
+              <rect width="100" height="100" fill="url(#grid)" />
+            </svg>
+          </div>
+
+          <div class="relative z-10 flex flex-col items-center gap-8 md:flex-row">
+            <div class="flex-1">
+              <div
+                class="mb-4 inline-flex items-center gap-2 rounded-full bg-white/20 px-4 py-1.5 text-sm font-medium backdrop-blur-sm"
+              >
+                <i data-lucide="sparkles" class="h-4 w-4"></i>
+                <span>ศูนย์รวมสื่อการเรียนรู้</span>
+              </div>
+
+              <!-- แก้หัวข้อหน้าได้ตรงนี้ -->
+              <h1 id="pageTitle" class="mb-4 text-3xl font-bold leading-tight md:text-4xl lg:text-5xl">สื่อการเรียนรู้</h1>
+
+              <!-- แก้คำอธิบายหน้าได้ตรงนี้ -->
+              <p id="pageDescription" class="max-w-xl text-lg leading-relaxed text-purple-100 md:text-xl">
+                รวมสื่อการเรียนรู้หลากหลายรูปแบบ ทั้งวิดีโอภาษามือ เอกสาร PDF แบบฝึกหัด และสื่อมัลติมีเดียสำหรับนักเรียนหูหนวก
+              </p>
+            </div>
+
+            <div class="flex-shrink-0">
+              <div class="relative">
+                <div class="flex h-32 w-32 items-center justify-center rounded-3xl bg-white/10 backdrop-blur-sm md:h-40 md:w-40">
+                  <i data-lucide="graduation-cap" class="h-16 w-16 text-yellow-300 md:h-20 md:w-20"></i>
+                </div>
+                <div class="sign-badge absolute -right-3 -top-3 rounded-full bg-yellow-400 p-2 text-purple-900 shadow-lg">
+                  <i data-lucide="hand" class="h-6 w-6"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Stats (ปรับตัวเลขเองได้) -->
+      <section class="mb-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+        <div class="card-hover rounded-2xl border border-slate-100 bg-white p-5 text-center shadow-sm">
+          <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-purple-100">
+            <i data-lucide="video" class="h-6 w-6 text-purple-600"></i>
+          </div>
+          <div class="text-2xl font-bold text-purple-700">24</div>
+          <div class="text-sm text-slate-500">วิดีโอภาษามือ</div>
+        </div>
+        <div class="card-hover rounded-2xl border border-slate-100 bg-white p-5 text-center shadow-sm">
+          <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-pink-100">
+            <i data-lucide="file-text" class="h-6 w-6 text-pink-600"></i>
+          </div>
+          <div class="text-2xl font-bold text-pink-700">6</div>
+          <div class="text-sm text-slate-500">เอกสาร PDF</div>
+        </div>
+        <div class="card-hover rounded-2xl border border-slate-100 bg-white p-5 text-center shadow-sm">
+          <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-100">
+            <i data-lucide="pencil" class="h-6 w-6 text-indigo-600"></i>
+          </div>
+          <div class="text-2xl font-bold text-indigo-700">36</div>
+          <div class="text-sm text-slate-500">แบบฝึกหัด</div>
+        </div>
+        <div class="card-hover rounded-2xl border border-slate-100 bg-white p-5 text-center shadow-sm">
+          <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-100">
+            <i data-lucide="image" class="h-6 w-6 text-emerald-600"></i>
+          </div>
+          <div class="text-2xl font-bold text-emerald-700">85</div>
+          <div class="text-sm text-slate-500">สื่อรูปภาพ</div>
+        </div>
+      </section>
+
+      <!-- Filter Tabs -->
+      <section class="mb-8">
+        <div class="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-100 bg-white p-2 shadow-sm">
+          <button
+            class="tab-btn active rounded-xl bg-purple-50 px-5 py-2.5 text-sm font-semibold text-purple-700 transition-all"
+            data-filter="all"
+            type="button"
+          >
+            <span class="flex items-center gap-2"><i data-lucide="layout-grid" class="h-4 w-4"></i>ทั้งหมด</span>
+          </button>
+          <button
+            class="tab-btn rounded-xl px-5 py-2.5 text-sm font-medium text-slate-600 transition-all hover:bg-slate-50"
+            data-filter="video"
+            type="button"
+          >
+            <span class="flex items-center gap-2"><i data-lucide="play-circle" class="h-4 w-4"></i>วิดีโอ</span>
+          </button>
+          <button
+            class="tab-btn rounded-xl px-5 py-2.5 text-sm font-medium text-slate-600 transition-all hover:bg-slate-50"
+            data-filter="pdf"
+            type="button"
+          >
+            <span class="flex items-center gap-2"><i data-lucide="file-text" class="h-4 w-4"></i>PDF</span>
+          </button>
+          <button
+            class="tab-btn rounded-xl px-5 py-2.5 text-sm font-medium text-slate-600 transition-all hover:bg-slate-50"
+            data-filter="worksheet"
+            type="button"
+          >
+            <span class="flex items-center gap-2"
+              ><i data-lucide="clipboard-list" class="h-4 w-4"></i>แบบฝึกหัด</span
+            >
+          </button>
+          <button
+            class="tab-btn rounded-xl px-5 py-2.5 text-sm font-medium text-slate-600 transition-all hover:bg-slate-50"
+            data-filter="sign"
+            type="button"
+          >
+            <span class="flex items-center gap-2"><i data-lucide="hand" class="h-4 w-4"></i>ภาษามือ</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Content Grid -->
+      <section class="mb-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="mediaGrid">
+        <!-- หมวดหมู่ 1: วิดีโอภาษามือ -->
+        <div
+          class="category-card card-hover overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm"
+          style="--accent-start: #7c3aed; --accent-end: #a855f7"
+          data-type="video sign"
+        >
+          <div class="p-6">
+	            <div class="mb-4 flex items-start justify-between">
+	              <div
+	                class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-500 to-purple-600 shadow-lg shadow-purple-200"
+	              >
+	                <i data-lucide="hand" class="h-7 w-7 text-white"></i>
+	              </div>
+	              <span class="inline-flex items-center gap-1 rounded-full bg-purple-100 px-3 py-1 text-xs font-semibold text-purple-700">
+	                <i data-lucide="video" class="h-3 w-3"></i> 3 รายการ
+	              </span>
+	            </div>
+
+            <h3 class="mb-2 text-xl font-bold text-slate-900">วิดีโอภาษามือ</h3>
+            <p class="mb-4 text-sm leading-relaxed text-slate-500">
+              วิดีโอสอนภาษามือไทยพื้นฐานและขั้นสูง เรียนรู้การสื่อสารด้วยภาษามือ
+            </p>
+
+            <!-- เพิ่มรายการ “วิดีโอ” ตรงนี้ (คัดลอก 1 บล็อกแล้วแก้ data-url/title/รายละเอียด) -->
+	            <div class="mb-4 space-y-2">
+	              <button
+	                type="button"
+	                class="media-item flex w-full items-center gap-3 rounded-xl bg-slate-50 p-3 text-left"
+	                data-url="https://youtu.be/XgXFpjyXM_4"
+	              >
+	                <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-purple-100">
+	                  <i data-lucide="play" class="h-5 w-5 text-purple-600"></i>
+	                </div>
+	                <div class="min-w-0 flex-1">
+	                  <div class="truncate text-sm font-medium text-slate-900">วิดีโอภาษามือ (YouTube) 1</div>
+	                  <div class="text-xs text-slate-400">youtu.be/XgXFpjyXM_4</div>
+	                </div>
+	                <i data-lucide="external-link" class="h-4 w-4 text-slate-400"></i>
+	              </button>
+
+	              <button
+	                type="button"
+	                class="media-item flex w-full items-center gap-3 rounded-xl bg-slate-50 p-3 text-left"
+	                data-url="https://youtu.be/U_noWdQby-E"
+	              >
+	                <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-purple-100">
+	                  <i data-lucide="play" class="h-5 w-5 text-purple-600"></i>
+	                </div>
+	                <div class="min-w-0 flex-1">
+	                  <div class="truncate text-sm font-medium text-slate-900">วิดีโอภาษามือ (YouTube) 2</div>
+	                  <div class="text-xs text-slate-400">youtu.be/U_noWdQby-E</div>
+	                </div>
+	                <i data-lucide="external-link" class="h-4 w-4 text-slate-400"></i>
+	              </button>
+
+	              <button
+	                type="button"
+	                class="media-item flex w-full items-center gap-3 rounded-xl bg-slate-50 p-3 text-left"
+	                data-url="https://youtu.be/RMr13GFF3lo"
+	              >
+	                <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-purple-100">
+	                  <i data-lucide="play" class="h-5 w-5 text-purple-600"></i>
+	                </div>
+	                <div class="min-w-0 flex-1">
+	                  <div class="truncate text-sm font-medium text-slate-900">วิดีโอภาษามือ (YouTube) 3</div>
+	                  <div class="text-xs text-slate-400">youtu.be/RMr13GFF3lo</div>
+	                </div>
+	                <i data-lucide="external-link" class="h-4 w-4 text-slate-400"></i>
+	              </button>
+	            </div>
+
+            <button
+              type="button"
+              class="flex w-full items-center justify-center gap-2 rounded-xl bg-purple-50 py-3 text-sm font-semibold text-purple-700 transition-colors hover:bg-purple-100"
+            >
+              <span>ดูทั้งหมด</span>
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- หมวดหมู่ 2: เอกสาร PDF -->
+        <div
+          class="category-card card-hover overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm"
+          style="--accent-start: #ec4899; --accent-end: #f472b6"
+          data-type="pdf"
+        >
+          <div class="p-6">
+	            <div class="mb-4 flex items-start justify-between">
+	              <div
+	                class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 to-pink-600 shadow-lg shadow-pink-200"
+	              >
+	                <i data-lucide="file-text" class="h-7 w-7 text-white"></i>
+	              </div>
+	              <span class="inline-flex items-center gap-1 rounded-full bg-pink-100 px-3 py-1 text-xs font-semibold text-pink-700">
+	                <i data-lucide="download" class="h-3 w-3"></i> 1 ไฟล์
+	              </span>
+	            </div>
+
+	            <h3 class="mb-2 text-xl font-bold text-slate-900">เอกสาร PDF</h3>
+	            <p class="mb-4 text-sm leading-relaxed text-slate-500">
+	              เอกสารอ้างอิงและคู่มือในรูปแบบ PDF
+	            </p>
+
+	            <!-- เพิ่มรายการ “PDF” ตรงนี้ -->
+	            <div class="mb-4 space-y-2">
+	              <button
+	                type="button"
+	                class="media-item flex w-full items-center gap-3 rounded-xl bg-slate-50 p-3 text-left"
+	                data-url="/media/saranukrom.pdf"
+	              >
+	                <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-pink-100">
+	                  <i data-lucide="file" class="h-5 w-5 text-pink-600"></i>
+	                </div>
+	                <div class="min-w-0 flex-1">
+	                  <div class="truncate text-sm font-medium text-slate-900">สารานุกรม (PDF)</div>
+	                  <div class="text-xs text-slate-400">saranukrom.pdf • 265 MB</div>
+	                </div>
+	                <i data-lucide="download" class="h-4 w-4 text-slate-400"></i>
+	              </button>
+	            </div>
+
+	            <a
+	              href="/media/saranukrom.pdf"
+	              class="flex w-full items-center justify-center gap-2 rounded-xl bg-pink-50 py-3 text-sm font-semibold text-pink-700 transition-colors hover:bg-pink-100"
+	              target="_blank"
+	              rel="noreferrer"
+	            >
+	              <span>เปิดเอกสาร</span>
+	              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+	            </a>
+	          </div>
+	        </div>
+
+        <!-- หมวดหมู่ 3: แบบฝึกหัด -->
+        <div
+          class="category-card card-hover overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm"
+          style="--accent-start: #6366f1; --accent-end: #818cf8"
+          data-type="worksheet"
+        >
+          <div class="p-6">
+            <div class="mb-4 flex items-start justify-between">
+              <div
+                class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-600 shadow-lg shadow-indigo-200"
+              >
+                <i data-lucide="clipboard-list" class="h-7 w-7 text-white"></i>
+              </div>
+              <span class="inline-flex items-center gap-1 rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-700">
+                <i data-lucide="pencil" class="h-3 w-3"></i> 36 ชุด
+              </span>
+            </div>
+
+            <h3 class="mb-2 text-xl font-bold text-slate-900">แบบฝึกหัด</h3>
+            <p class="mb-4 text-sm leading-relaxed text-slate-500">แบบฝึกหัดและใบงานสำหรับฝึกทักษะ พร้อมเฉลยละเอียด</p>
+
+            <!-- เพิ่มรายการ “แบบฝึกหัด” ตรงนี้ -->
+            <div class="mb-4 space-y-2">
+              <button
+                type="button"
+                class="media-item flex w-full items-center gap-3 rounded-xl bg-slate-50 p-3 text-left"
+                data-url=""
+              >
+                <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-indigo-100">
+                  <i data-lucide="edit-3" class="h-5 w-5 text-indigo-600"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="truncate text-sm font-medium text-slate-900">แบบฝึกหัดภาษาไทย ป.1</div>
+                  <div class="text-xs text-slate-400">20 ข้อ</div>
+                </div>
+                <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i>
+              </button>
+
+              <button
+                type="button"
+                class="media-item flex w-full items-center gap-3 rounded-xl bg-slate-50 p-3 text-left"
+                data-url=""
+              >
+                <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-indigo-100">
+                  <i data-lucide="edit-3" class="h-5 w-5 text-indigo-600"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="truncate text-sm font-medium text-slate-900">แบบฝึกหัดคณิตศาสตร์ ป.2</div>
+                  <div class="text-xs text-slate-400">25 ข้อ</div>
+                </div>
+                <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400"></i>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              class="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-50 py-3 text-sm font-semibold text-indigo-700 transition-colors hover:bg-indigo-100"
+            >
+              <span>ดูทั้งหมด</span>
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- หมวดหมู่ 4: สื่อโต้ตอบ -->
+        <div
+          class="category-card card-hover overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm"
+          style="--accent-start: #10b981; --accent-end: #34d399"
+          data-type="video"
+        >
+          <div class="p-6">
+            <div class="mb-4 flex items-start justify-between">
+              <div
+                class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-600 shadow-lg shadow-emerald-200"
+              >
+                <i data-lucide="gamepad-2" class="h-7 w-7 text-white"></i>
+              </div>
+              <span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">
+                <i data-lucide="zap" class="h-3 w-3"></i> 12 บทเรียน
+              </span>
+            </div>
+
+            <h3 class="mb-2 text-xl font-bold text-slate-900">สื่อโต้ตอบ</h3>
+            <p class="mb-4 text-sm leading-relaxed text-slate-500">
+              สื่อการเรียนรู้แบบโต้ตอบ เกมการศึกษา และกิจกรรมออนไลน์
+            </p>
+
+            <div class="mb-4 space-y-2">
+              <button
+                type="button"
+                class="media-item flex w-full items-center gap-3 rounded-xl bg-slate-50 p-3 text-left"
+                data-url=""
+              >
+                <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-emerald-100">
+                  <i data-lucide="puzzle" class="h-5 w-5 text-emerald-600"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="truncate text-sm font-medium text-slate-900">เกมจับคู่ภาษามือ</div>
+                  <div class="text-xs text-slate-400">เล่นออนไลน์</div>
+                </div>
+                <i data-lucide="play-circle" class="h-4 w-4 text-slate-400"></i>
+              </button>
+
+              <button
+                type="button"
+                class="media-item flex w-full items-center gap-3 rounded-xl bg-slate-50 p-3 text-left"
+                data-url=""
+              >
+                <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-emerald-100">
+                  <i data-lucide="brain" class="h-5 w-5 text-emerald-600"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="truncate text-sm font-medium text-slate-900">แบบทดสอบคำศัพท์</div>
+                  <div class="text-xs text-slate-400">เล่นออนไลน์</div>
+                </div>
+                <i data-lucide="play-circle" class="h-4 w-4 text-slate-400"></i>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              class="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-50 py-3 text-sm font-semibold text-emerald-700 transition-colors hover:bg-emerald-100"
+            >
+              <span>ดูทั้งหมด</span>
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- หมวดหมู่ 5: สื่อรูปภาพ -->
+        <div
+          class="category-card card-hover overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm"
+          style="--accent-start: #f59e0b; --accent-end: #fbbf24"
+          data-type="pdf"
+        >
+          <div class="p-6">
+            <div class="mb-4 flex items-start justify-between">
+              <div
+                class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-amber-600 shadow-lg shadow-amber-200"
+              >
+                <i data-lucide="image" class="h-7 w-7 text-white"></i>
+              </div>
+              <span class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700">
+                <i data-lucide="images" class="h-3 w-3"></i> 85 รูป
+              </span>
+            </div>
+
+            <h3 class="mb-2 text-xl font-bold text-slate-900">สื่อรูปภาพ</h3>
+            <p class="mb-4 text-sm leading-relaxed text-slate-500">บัตรคำ โปสเตอร์ อินโฟกราฟิก และสื่อภาพประกอบการเรียน</p>
+
+            <div class="mb-4 space-y-2">
+              <button
+                type="button"
+                class="media-item flex w-full items-center gap-3 rounded-xl bg-slate-50 p-3 text-left"
+                data-url=""
+              >
+                <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-amber-100">
+                  <i data-lucide="layout" class="h-5 w-5 text-amber-600"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="truncate text-sm font-medium text-slate-900">บัตรคำภาษามือ ก-ฮ</div>
+                  <div class="text-xs text-slate-400">44 รูป</div>
+                </div>
+                <i data-lucide="eye" class="h-4 w-4 text-slate-400"></i>
+              </button>
+
+              <button
+                type="button"
+                class="media-item flex w-full items-center gap-3 rounded-xl bg-slate-50 p-3 text-left"
+                data-url=""
+              >
+                <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-amber-100">
+                  <i data-lucide="presentation" class="h-5 w-5 text-amber-600"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="truncate text-sm font-medium text-slate-900">โปสเตอร์ภาษามือตัวเลข</div>
+                  <div class="text-xs text-slate-400">10 รูป</div>
+                </div>
+                <i data-lucide="eye" class="h-4 w-4 text-slate-400"></i>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              class="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-50 py-3 text-sm font-semibold text-amber-700 transition-colors hover:bg-amber-100"
+            >
+              <span>ดูทั้งหมด</span>
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- หมวดหมู่ 6: สื่อสำหรับครู -->
+        <div
+          class="category-card card-hover overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm"
+          style="--accent-start: #0ea5e9; --accent-end: #38bdf8"
+          data-type="pdf worksheet"
+        >
+          <div class="p-6">
+            <div class="mb-4 flex items-start justify-between">
+              <div
+                class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-sky-600 shadow-lg shadow-sky-200"
+              >
+                <i data-lucide="users" class="h-7 w-7 text-white"></i>
+              </div>
+              <span class="inline-flex items-center gap-1 rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-700">
+                <i data-lucide="folder" class="h-3 w-3"></i> 15 ชุด
+              </span>
+            </div>
+
+            <h3 class="mb-2 text-xl font-bold text-slate-900">สื่อสำหรับครู</h3>
+            <p class="mb-4 text-sm leading-relaxed text-slate-500">แผนการสอน คู่มือครู และเอกสารประกอบการจัดการเรียนรู้</p>
+
+            <div class="mb-4 space-y-2">
+              <button
+                type="button"
+                class="media-item flex w-full items-center gap-3 rounded-xl bg-slate-50 p-3 text-left"
+                data-url=""
+              >
+                <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-sky-100">
+                  <i data-lucide="book-open" class="h-5 w-5 text-sky-600"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="truncate text-sm font-medium text-slate-900">แผนการสอนภาษามือ</div>
+                  <div class="text-xs text-slate-400">PDF 3.2 MB</div>
+                </div>
+                <i data-lucide="download" class="h-4 w-4 text-slate-400"></i>
+              </button>
+
+              <button
+                type="button"
+                class="media-item flex w-full items-center gap-3 rounded-xl bg-slate-50 p-3 text-left"
+                data-url=""
+              >
+                <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-sky-100">
+                  <i data-lucide="clipboard-check" class="h-5 w-5 text-sky-600"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="truncate text-sm font-medium text-slate-900">แบบประเมินผลการเรียน</div>
+                  <div class="text-xs text-slate-400">PDF 1.5 MB</div>
+                </div>
+                <i data-lucide="download" class="h-4 w-4 text-slate-400"></i>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              class="flex w-full items-center justify-center gap-2 rounded-xl bg-sky-50 py-3 text-sm font-semibold text-sky-700 transition-colors hover:bg-sky-100"
+            >
+              <span>ดูทั้งหมด</span>
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </div>
+        
+      </section>
+
+      <!-- Featured Section -->
+      <section class="mb-10" id="featured">
+        <div class="mb-6 flex items-center justify-between gap-4">
+          <h2 class="flex items-center gap-3 text-2xl font-bold text-slate-900">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-100">
+              <i data-lucide="star" class="h-5 w-5 text-purple-600"></i>
+            </span>
+            สื่อแนะนำ
+          </h2>
+          <a
+            href="/thaihand/"
+            class="flex items-center gap-1 text-sm font-semibold text-purple-600 hover:text-purple-700"
+            aria-label="ดูทั้งหมด (คู่มือภาษามือไทย)"
+            >ดูทั้งหมด <i data-lucide="arrow-right" class="h-4 w-4"></i
+          ></a>
+        </div>
+
+        <!-- Carousel: คู่มือภาษามือไทย 6 เล่ม -->
+        <div id="featuredBook" class="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm">
+          <div class="grid gap-6 p-6 md:grid-cols-2 md:items-center">
+            <a
+              id="featuredCoverLink"
+              href="/thaihand/ThaiSignLanguageBook_1.pdf"
+              target="_blank"
+              rel="noreferrer"
+              class="group block"
+              aria-label="เปิดหนังสือเล่มนี้"
+            >
+              <div class="aspect-[3/4] overflow-hidden rounded-2xl bg-slate-100 shadow-sm">
+                <img
+                  id="featuredCoverImg"
+                  src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20600%20800%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%237c3aed%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23a855f7%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27600%27%20height%3D%27800%27%20rx%3D%2740%27%20fill%3D%27url(%23g)%27%2F%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2746%25%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%27%20font-size%3D%2736%27%20font-weight%3D%27700%27%20fill%3D%27white%27%3EThai%20Sign%20Language%3C%2Ftext%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2754%25%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%27%20font-size%3D%2724%27%20fill%3D%27white%27%20opacity%3D%270.9%27%3EPDF%20Book%3C%2Ftext%3E%3C%2Fsvg%3E"
+                  alt="หน้าปกคู่มือภาษามือไทย"
+                  class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </a>
+
+            <div class="flex flex-col">
+              <div class="flex items-center justify-between gap-3">
+                <span
+                  class="inline-flex items-center gap-2 rounded-full bg-purple-50 px-3 py-1 text-xs font-semibold text-purple-700"
+                >
+                  <i data-lucide="file-text" class="h-4 w-4"></i>
+                  คู่มือภาษามือไทย (PDF)
+                </span>
+                <span id="featuredCounter" class="text-xs font-semibold text-slate-500">1 / 6</span>
+              </div>
+
+              <h3 id="featuredTitle" class="mt-4 text-2xl font-bold text-slate-900">คู่มือภาษามือไทย เล่ม 1</h3>
+              <p id="featuredMeta" class="mt-2 text-sm text-slate-600">ThaiSignLanguageBook_1.pdf • 13.8 MB</p>
+              <p class="mt-3 text-sm text-slate-500">คลิกที่หน้าปกเพื่อเปิดอ่าน หรือกดปุ่มด้านล่าง</p>
+
+              <div class="mt-5 flex flex-wrap gap-2">
+                <a
+                  id="featuredOpenBtn"
+                  href="/thaihand/ThaiSignLanguageBook_1.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="inline-flex items-center gap-2 rounded-xl bg-purple-700 px-4 py-2 text-sm font-semibold text-white hover:bg-purple-600"
+                >
+                  <i data-lucide="book-open" class="h-4 w-4"></i>
+                  เปิดอ่าน
+                </a>
+                <a
+                  id="featuredDownloadBtn"
+                  href="/thaihand/ThaiSignLanguageBook_1.pdf"
+                  download
+                  class="inline-flex items-center gap-2 rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-200"
+                >
+                  <i data-lucide="download" class="h-4 w-4"></i>
+                  ดาวน์โหลด
+                </a>
+              </div>
+
+              <div class="mt-8 flex items-center justify-between gap-3">
+                <button
+                  id="featuredPrev"
+                  type="button"
+                  class="inline-flex items-center gap-2 rounded-xl bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-200"
+                >
+                  <i data-lucide="chevron-left" class="h-4 w-4"></i>
+                  ก่อนหน้า
+                </button>
+
+                <div id="featuredDots" class="flex flex-wrap items-center justify-center gap-1" aria-label="เลือกเล่ม"></div>
+
+                <button
+                  id="featuredNext"
+                  type="button"
+                  class="inline-flex items-center gap-2 rounded-xl bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-200"
+                >
+                  ถัดไป
+                  <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                </button>
+              </div>
+
+              <div class="mt-4 text-xs text-slate-400">
+                ตั้งรูปหน้าปก: แก้ค่า <code>coverUrl</code> ในสคริปต์ท้ายไฟล์
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+<!-- ===================== สื่อแนะนำ ===================== -->
+
+<section class="featured-section mb-10 bg-white rounded-2xl p-8 shadow">
+
+<div class="text-2xl font-bold text-purple-700 mb-6 flex items-center gap-2">
+<i data-lucide="star"></i>
+สื่อแนะนำ
+</div>
+
+<div class="grid md:grid-cols-2 gap-8 items-center" id="featuredBook">
+
+<!-- COVER -->
+
+<div class="rounded-xl overflow-hidden shadow-lg">
+
+<a id="featuredCoverLink" href="#" target="_blank">
+
+<img id="featuredCoverImg"
+class="w-full h-auto"
+src=""
+alt="หน้าปก">
+
+</a>
+
+</div>
+
+<!-- INFO -->
+
+<div>
+
+<h2 id="featuredTitle" class="text-2xl font-bold mb-2">
+คู่มือภาษามือไทย
+</h2>
+
+<p id="featuredMeta" class="text-sm text-gray-500 mb-4">
+ขนาดไฟล์
+</p>
+
+<div class="flex gap-3 mb-6">
+
+<a id="featuredOpenBtn"
+class="bg-purple-600 text-white px-4 py-2 rounded-lg flex items-center gap-2"
+target="_blank">
+
+<i data-lucide="book-open"></i>
+อ่านออนไลน์
+
+</a>
+
+<a id="featuredDownloadBtn"
+class="border border-purple-600 text-purple-600 px-4 py-2 rounded-lg flex items-center gap-2"
+target="_blank">
+
+<i data-lucide="download"></i>
+ดาวน์โหลด
+
+</a>
+
+</div>
+
+<div class="text-sm text-gray-500 mb-4"
+id="featuredCounter">
+1 / 6
+</div>
+
+<div class="flex gap-2">
+
+<button id="featuredPrev"
+class="px-3 py-2 bg-gray-200 rounded">
+◀
+</button>
+
+<button id="featuredNext"
+class="px-3 py-2 bg-gray-200 rounded">
+▶
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+function initFeaturedCarousel(){
+
+const books=[
+
+{
+title:"คู่มือภาษามือไทย เล่ม 1",
+pdf:"/thaihand/ThaiSignLanguageBook_1.pdf",
+size:"13.8 MB",
+cover:"https://img5.pic.in.th/file/secure-sv1/book1.jpg"
+},
+
+{
+title:"คู่มือภาษามือไทย เล่ม 2",
+pdf:"/thaihand/ThaiSignLanguageBook_2.pdf",
+size:"16.7 MB",
+cover:"https://img5.pic.in.th/file/secure-sv1/book2.jpg"
+},
+
+{
+title:"คู่มือภาษามือไทย เล่ม 3",
+pdf:"/thaihand/ThaiSignLanguageBook_3.pdf",
+size:"29.5 MB",
+cover:"https://img5.pic.in.th/file/secure-sv1/book3.jpg"
+},
+
+{
+title:"คู่มือภาษามือไทย เล่ม 4",
+pdf:"/thaihand/ThaiSignLanguageBook_4.pdf",
+size:"36.8 MB",
+cover:"https://img5.pic.in.th/file/secure-sv1/book4.jpg"
+},
+
+{
+title:"คู่มือภาษามือไทย เล่ม 5",
+pdf:"/thaihand/ThaiSignLanguageBook_5.pdf",
+size:"25.7 MB",
+cover:"https://img5.pic.in.th/file/secure-sv1/book5.jpg"
+},
+
+{
+title:"คู่มือภาษามือไทย เล่ม 6",
+pdf:"/thaihand/ThaiSignLanguageBook_6.pdf",
+size:"34.4 MB",
+cover:"https://img5.pic.in.th/file/secure-sv1/book6.jpg"
+}
+
+];
+
+let index=0;
+
+function render(){
+
+const b=books[index];
+
+document.getElementById("featuredTitle").textContent=b.title;
+document.getElementById("featuredMeta").textContent=b.size;
+
+document.getElementById("featuredOpenBtn").href=b.pdf;
+document.getElementById("featuredDownloadBtn").href=b.pdf;
+document.getElementById("featuredCoverLink").href=b.pdf;
+
+document.getElementById("featuredCoverImg").src=b.cover;
+
+document.getElementById("featuredCounter").textContent=(index+1)+" / "+books.length;
+
+}
+
+document.getElementById("featuredPrev").onclick=()=>{
+
+index=(index-1+books.length)%books.length;
+render();
+
+}
+
+document.getElementById("featuredNext").onclick=()=>{
+
+index=(index+1)%books.length;
+render();
+
+}
+
+render();
+
+}
+
+document.addEventListener("DOMContentLoaded",initFeaturedCarousel);
+
+</script>
+      <!-- Search (ตัวอย่าง UI) -->
+      <section
+        class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-600 to-indigo-600 p-8 text-white md:p-10"
+      >
+        <div class="absolute inset-0 opacity-10" aria-hidden="true">
+          <svg class="h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <circle cx="20" cy="20" r="30" fill="white" />
+            <circle cx="80" cy="80" r="40" fill="white" />
+          </svg>
+        </div>
+        <div class="relative z-10 mx-auto max-w-2xl text-center">
+          <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm">
+            <i data-lucide="search" class="h-8 w-8 text-white"></i>
+          </div>
+          <h2 class="mb-4 text-2xl font-bold md:text-3xl">ค้นหาสื่อการเรียนรู้</h2>
+          <p class="mb-6 text-purple-100">พิมพ์คำค้นหาเพื่อค้นหาสื่อการเรียนรู้ที่ต้องการ</p>
+          <div class="relative mx-auto max-w-md">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="ค้นหาวิดีโอ เอกสาร หรือแบบฝึกหัด..."
+              class="w-full rounded-2xl px-5 py-4 pr-14 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-white/30"
+            />
+            <button
+              id="searchBtn"
+              type="button"
+              class="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-xl bg-purple-600 transition-colors hover:bg-purple-700"
+            >
+              <i data-lucide="search" class="h-5 w-5 text-white"></i>
+            </button>
+          </div>
+          <div class="mt-6 flex flex-wrap justify-center gap-2">
+            <span class="text-sm text-purple-200">ค้นหายอดนิยม:</span>
+            <button type="button" class="rounded-full bg-white/20 px-3 py-1 text-sm transition-colors hover:bg-white/30">
+              ภาษามือพื้นฐาน
+            </button>
+            <button type="button" class="rounded-full bg-white/20 px-3 py-1 text-sm transition-colors hover:bg-white/30">
+              คณิตศาสตร์
+            </button>
+            <button type="button" class="rounded-full bg-white/20 px-3 py-1 text-sm transition-colors hover:bg-white/30">
+              วิทยาศาสตร์
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 mt-10 bg-slate-900 text-white">
+      <div class="mx-auto max-w-7xl px-4 py-12">
+        <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <div class="mb-4 flex items-center gap-3">
+              <img
+                src="https://img5.pic.in.th/file/secure-sv1/2-26c766df69c6cce5.png"
+                class="h-12 w-12 object-contain"
+                alt="ตราสัญลักษณ์โรงเรียน"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <div class="font-bold">โรงเรียนโสตศึกษาจังหวัดกาญจนบุรี</div>
+                <div class="text-sm text-slate-400">SMART SCHOOL DIGITAL PLATFORM</div>
+              </div>
+            </div>
+            <p class="text-sm leading-relaxed text-slate-400">
+              โรงเรียนสำหรับนักเรียนหูหนวกและนักเรียนที่มีความบกพร่องทางการได้ยิน จังหวัดกาญจนบุรี
+            </p>
+          </div>
+
+          <div>
+            <h4 class="mb-4 text-lg font-bold">ลิงก์ด่วน</h4>
+            <nav class="grid gap-2 text-sm text-slate-400" aria-label="ลิงก์ด่วน">
+              <a href="/" class="flex items-center gap-2 transition-colors hover:text-white"
+                ><i data-lucide="chevron-right" class="h-4 w-4"></i>หน้าแรก</a
+              >
+              <a href="/about/" class="flex items-center gap-2 transition-colors hover:text-white"
+                ><i data-lucide="chevron-right" class="h-4 w-4"></i>เกี่ยวกับโรงเรียน</a
+              >
+              <a href="/media/" class="flex items-center gap-2 transition-colors hover:text-white"
+                ><i data-lucide="chevron-right" class="h-4 w-4"></i>สื่อการเรียนรู้</a
+              >
+              <a href="/contact/" class="flex items-center gap-2 transition-colors hover:text-white"
+                ><i data-lucide="chevron-right" class="h-4 w-4"></i>ติดต่อ</a
+              >
+            </nav>
+          </div>
+
+          <div>
+            <h4 class="mb-4 text-lg font-bold">ติดต่อเรา</h4>
+            <div class="grid gap-3 text-sm text-slate-400">
+              <div class="flex items-start gap-3">
+                <i data-lucide="map-pin" class="mt-0.5 h-5 w-5 flex-shrink-0 text-purple-400"></i>
+                <span>ใส่ที่อยู่โรงเรียน</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <i data-lucide="phone" class="h-5 w-5 flex-shrink-0 text-purple-400"></i>
+                <span>ใส่เบอร์โทร</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <i data-lucide="mail" class="h-5 w-5 flex-shrink-0 text-purple-400"></i>
+                <span>ใส่อีเมล</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="mb-4 text-lg font-bold">ติดตามเรา</h4>
+            <div class="flex gap-3">
+              <a
+                href="https://www.facebook.com/sotkanschool/"
+                target="_blank"
+                rel="noreferrer"
+                class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-800 transition-colors hover:bg-purple-600"
+                aria-label="Facebook"
+              >
+                <i data-lucide="facebook" class="h-5 w-5"></i>
+              </a>
+              <a
+                href="https://instagram.com/"
+                target="_blank"
+                rel="noreferrer"
+                class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-800 transition-colors hover:bg-pink-600"
+                aria-label="Instagram (แก้ลิงก์เป็นของโรงเรียน)"
+              >
+                <i data-lucide="instagram" class="h-5 w-5"></i>
+              </a>
+              <a
+                href="https://youtube.com/"
+                target="_blank"
+                rel="noreferrer"
+                class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-800 transition-colors hover:bg-red-600"
+                aria-label="YouTube (แก้ลิงก์เป็นของโรงเรียน)"
+              >
+                <i data-lucide="youtube" class="h-5 w-5"></i>
+              </a>
+            </div>
+
+            <div class="mt-4 rounded-xl bg-slate-800 p-4">
+              <div class="mb-1 flex items-center gap-2 text-sm font-medium text-purple-400">
+                <i data-lucide="hand" class="h-4 w-4"></i>
+                สอนภาษามือออนไลน์
+              </div>
+              <p class="text-xs text-slate-500">เรียนภาษามือฟรีผ่านช่อง YouTube ของเรา</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10 border-t border-slate-800 pt-8 text-center text-sm text-slate-500">
+          <p>© 2569 โรงเรียนโสตศึกษาจังหวัดกาญจนบุรี สงวนลิขสิทธิ์</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/site.js" defer></script>
+    <script defer>
+      function openUrl(url) {
+        const trimmed = String(url || "").trim();
+        if (!trimmed) {
+          alert("ยังไม่ได้ใส่ลิงก์สำหรับรายการนี้");
+          return;
+        }
+        window.open(trimmed, "_blank", "noopener,noreferrer");
+      }
+
+      function initMediaLinks() {
+        document.querySelectorAll("[data-url]").forEach((el) => {
+          el.addEventListener("click", () => openUrl(el.getAttribute("data-url")));
+        });
+      }
+
+      function initFilterTabs() {
+        const tabBtns = document.querySelectorAll(".tab-btn");
+        const mediaCards = document.querySelectorAll("#mediaGrid > div");
+
+        tabBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            tabBtns.forEach((b) => {
+              b.classList.remove("active", "text-purple-700", "bg-purple-50");
+              b.classList.add("text-slate-600");
+            });
+
+            btn.classList.add("active", "text-purple-700", "bg-purple-50");
+            btn.classList.remove("text-slate-600");
+
+            const filter = btn.dataset.filter;
+
+            mediaCards.forEach((card) => {
+              const cardTypes = card.dataset.type || "";
+              if (filter === "all" || cardTypes.includes(filter)) {
+                card.style.display = "";
+                card.style.opacity = "0";
+                card.style.transform = "translateY(10px)";
+                setTimeout(() => {
+                  card.style.opacity = "1";
+                  card.style.transform = "translateY(0)";
+                  card.style.transition = "all 0.3s ease";
+                }, 50);
+              } else {
+                card.style.display = "none";
+              }
+            });
+          });
+        });
+      }
+
+      function initSearch() {
+        const input = document.getElementById("searchInput");
+        const button = document.getElementById("searchBtn");
+        if (!input || !button) return;
+
+        const items = Array.from(document.querySelectorAll(".media-item, .featured-item"));
+
+        function apply() {
+          const q = String(input.value || "").trim().toLowerCase();
+          if (!q) {
+            items.forEach((el) => (el.style.display = ""));
+            return;
+          }
+          items.forEach((el) => {
+            const text = el.textContent ? el.textContent.toLowerCase() : "";
+            el.style.display = text.includes(q) ? "" : "none";
+          });
+        }
+
+        input.addEventListener("input", apply);
+        button.addEventListener("click", apply);
+      }
+
+      function escapeXml(unsafe) {
+        return String(unsafe || "").replace(/[&<>"']/g, (ch) => {
+          switch (ch) {
+            case "&":
+              return "&amp;";
+            case "<":
+              return "&lt;";
+            case ">":
+              return "&gt;";
+            case '"':
+              return "&quot;";
+            case "'":
+              return "&apos;";
+            default:
+              return ch;
+          }
+        });
+      }
+
+      function makePlaceholderCover(title, subtitle) {
+        const titleSafe = escapeXml(title || "คู่มือภาษามือไทย");
+        const subtitleSafe = escapeXml(subtitle || "PDF");
+        const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" rx="40" fill="url(#g)"/>
+  <g fill="white" font-family="Sarabun, Arial, sans-serif" text-anchor="middle">
+    <text x="300" y="380" font-size="36" font-weight="700">${titleSafe}</text>
+    <text x="300" y="435" font-size="24" opacity="0.9">${subtitleSafe}</text>
+  </g>
+</svg>`;
+        return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+      }
+
+      function initFeaturedCarousel() {
+        const featuredBooks = [
+          {
+            title: "คู่มือภาษามือไทย เล่ม 1",
+            pdfUrl: "/thaihand/ThaiSignLanguageBook_1.pdf",
+            fileName: "ThaiSignLanguageBook_1.pdf",
+            sizeLabel: "13.8 MB",
+            coverUrl: "", // <- ใส่ URL รูปหน้าปกได้ที่นี่
+          },
+          {
+            title: "คู่มือภาษามือไทย เล่ม 2",
+            pdfUrl: "/thaihand/ThaiSignLanguageBook_2.pdf",
+            fileName: "ThaiSignLanguageBook_2.pdf",
+            sizeLabel: "16.7 MB",
+            coverUrl: "",
+          },
+          {
+            title: "คู่มือภาษามือไทย เล่ม 3",
+            pdfUrl: "/thaihand/ThaiSignLanguageBook_3.pdf",
+            fileName: "ThaiSignLanguageBook_3.pdf",
+            sizeLabel: "29.5 MB",
+            coverUrl: "",
+          },
+          {
+            title: "คู่มือภาษามือไทย เล่ม 4",
+            pdfUrl: "/thaihand/ThaiSignLanguageBook_4.pdf",
+            fileName: "ThaiSignLanguageBook_4.pdf",
+            sizeLabel: "36.8 MB",
+            coverUrl: "",
+          },
+          {
+            title: "คู่มือภาษามือไทย เล่ม 5",
+            pdfUrl: "/thaihand/ThaiSignLanguageBook_5.pdf",
+            fileName: "ThaiSignLanguageBook_5.pdf",
+            sizeLabel: "25.7 MB",
+            coverUrl: "",
+          },
+          {
+            title: "คู่มือภาษามือไทย เล่ม 6",
+            pdfUrl: "/thaihand/ThaiSignLanguageBook_6.pdf",
+            fileName: "ThaiSignLanguageBook_6.pdf",
+            sizeLabel: "34.4 MB",
+            coverUrl: "",
+          },
+        ];
+
+        const root = document.getElementById("featuredBook");
+        const coverLink = document.getElementById("featuredCoverLink");
+        const coverImg = document.getElementById("featuredCoverImg");
+        const titleEl = document.getElementById("featuredTitle");
+        const metaEl = document.getElementById("featuredMeta");
+        const counterEl = document.getElementById("featuredCounter");
+        const openBtn = document.getElementById("featuredOpenBtn");
+        const downloadBtn = document.getElementById("featuredDownloadBtn");
+        const prevBtn = document.getElementById("featuredPrev");
+        const nextBtn = document.getElementById("featuredNext");
+        const dotsEl = document.getElementById("featuredDots");
+
+        if (
+          !root ||
+          !coverLink ||
+          !coverImg ||
+          !titleEl ||
+          !metaEl ||
+          !counterEl ||
+          !openBtn ||
+          !downloadBtn ||
+          !prevBtn ||
+          !nextBtn ||
+          !dotsEl
+        ) {
+          return;
+        }
+
+        let index = 0;
+        let timerId = null;
+        const intervalMs = 5500;
+
+        function normalizeIndex(i) {
+          const n = featuredBooks.length || 1;
+          return ((i % n) + n) % n;
+        }
+
+        function getCoverSrc(book) {
+          const url = String(book.coverUrl || "").trim();
+          if (url) return url;
+          const subtitle = String(book.title || "").replace("คู่มือภาษามือไทย", "").trim() || "PDF";
+          return makePlaceholderCover("คู่มือภาษามือไทย", subtitle);
+        }
+
+        function setActiveDot() {
+          const dotButtons = Array.from(dotsEl.querySelectorAll("button"));
+          dotButtons.forEach((btn, i) => {
+            const active = i === index;
+            btn.setAttribute("aria-current", active ? "true" : "false");
+            btn.classList.toggle("bg-purple-600", active);
+            btn.classList.toggle("bg-slate-300", !active);
+            btn.classList.toggle("w-6", active);
+            btn.classList.toggle("w-2.5", !active);
+          });
+        }
+
+        function render(i) {
+          if (!featuredBooks.length) return;
+          index = normalizeIndex(i);
+          const book = featuredBooks[index];
+
+          const pdfUrl = String(book.pdfUrl || "").trim();
+          const fileName = String(book.fileName || "").trim();
+
+          coverLink.href = pdfUrl || "#";
+          openBtn.href = pdfUrl || "#";
+          downloadBtn.href = pdfUrl || "#";
+
+          let isSameOrigin = false;
+          try {
+            if (pdfUrl) {
+              const abs = new URL(pdfUrl, window.location.href);
+              isSameOrigin = abs.origin === window.location.origin;
+            }
+          } catch (e) {
+            isSameOrigin = false;
+          }
+
+          if (isSameOrigin && fileName) {
+            downloadBtn.setAttribute("download", fileName);
+            downloadBtn.removeAttribute("target");
+            downloadBtn.removeAttribute("rel");
+          } else {
+            downloadBtn.removeAttribute("download");
+            downloadBtn.setAttribute("target", "_blank");
+            downloadBtn.setAttribute("rel", "noreferrer");
+          }
+
+          const subtitle = String(book.title || "").replace("คู่มือภาษามือไทย", "").trim() || "PDF";
+          const fallbackCover = makePlaceholderCover("คู่มือภาษามือไทย", subtitle);
+          coverImg.onerror = () => {
+            coverImg.onerror = null;
+            coverImg.src = fallbackCover;
+          };
+          coverImg.src = getCoverSrc(book);
+          coverImg.alt = `หน้าปก${book.title || "คู่มือภาษามือไทย"}`;
+
+          titleEl.textContent = book.title || `คู่มือภาษามือไทย เล่ม ${index + 1}`;
+
+          const metaParts = [];
+          if (fileName) metaParts.push(fileName);
+          if (book.sizeLabel) metaParts.push(book.sizeLabel);
+          metaEl.textContent = metaParts.join(" • ");
+
+          counterEl.textContent = `${index + 1} / ${featuredBooks.length}`;
+
+          setActiveDot();
+        }
+
+        function buildDots() {
+          dotsEl.innerHTML = "";
+          featuredBooks.forEach((book, i) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className =
+              "h-2.5 w-2.5 rounded-full bg-slate-300 transition-all hover:bg-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-offset-2";
+            btn.setAttribute("aria-label", book.title ? `ไปที่ ${book.title}` : `ไปที่เล่มที่ ${i + 1}`);
+            btn.addEventListener("click", () => {
+              stopAuto();
+              render(i);
+              startAuto();
+            });
+            dotsEl.appendChild(btn);
+          });
+        }
+
+        function stopAuto() {
+          if (timerId) {
+            window.clearInterval(timerId);
+            timerId = null;
+          }
+        }
+
+        function startAuto() {
+          const reduceMotion =
+            typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (reduceMotion) return;
+          stopAuto();
+          timerId = window.setInterval(() => render(index + 1), intervalMs);
+        }
+
+        prevBtn.addEventListener("click", () => {
+          stopAuto();
+          render(index - 1);
+          startAuto();
+        });
+        nextBtn.addEventListener("click", () => {
+          stopAuto();
+          render(index + 1);
+          startAuto();
+        });
+
+        root.addEventListener("mouseenter", stopAuto);
+        root.addEventListener("mouseleave", startAuto);
+        root.addEventListener("focusin", stopAuto);
+        root.addEventListener("focusout", startAuto);
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) stopAuto();
+          else startAuto();
+        });
+
+        buildDots();
+        render(0);
+        startAuto();
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        if (window.lucide) window.lucide.createIcons();
+        initFilterTabs();
+        initMediaLinks();
+        initSearch();
+        initFeaturedCarousel();
+      });
+    </script>
+  </body>
+</html>
